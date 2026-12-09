@@ -14,6 +14,7 @@ TODO: build a static entry point that looks like a personal sites, with a presen
 |--------------|------|--------|
 | RiskReunion | 17/11/26 | [View slides](https://chapuisk.github.io/Presentations/SEASOI_171126/) |
 | VRTsunami | 24/11/26 | [View slides](https://chapuisk.github.io/Presentations/GAMADAYS_241126/)|
+| hyXai | 10/12/26 | [View slides](https://chapuisk.github.io/Presentations/HYXAI_101226/) |
 
 ## Credits
 
