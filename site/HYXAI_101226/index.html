@@ -1,0 +1,1918 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Presentation</title>
+
+  <link rel="stylesheet" href="assets/vendor/reveal.js/dist/reveal.css" />
+  <link rel="stylesheet" href="assets/vendor/reveal.js/dist/theme/simple.css" id="theme" />
+  <link rel="stylesheet" href="assets/vendor/highlight.js/github.min.css" />
+
+  <link rel="stylesheet" href="assets/css/deck.css" />
+</head>
+
+<body>
+  <div class="reveal" id="public-deck">
+    <div class="slides">
+      <section id="title-slide" class="slide section-slide deck-layout-001" data-brief-slide="1">
+
+        <h1 class="title deck-layout-002">Sustainable
+          City<br>Agent-based Models</h1>
+        <p class="subtitle deck-layout-003">hyXAI workshop</p>
+        <p class="author deck-layout-004">Kevin Chapuis · Fellow researcher</p>
+        <p class="institute deck-layout-005">IRD · UMR EspaceDEV</p>
+        <p class="deck-layout-006"><a href="mailto:kevin.chapuis@ird.fr">kevin.chapuis@ird.fr</a> · <a
+            href="https://github.com/chapuisk">github.com/chapuisk</a></p>
+        <div class="deck-layout-007">
+          <img class="deck-layout-008" src="assets/img/logo/Logo_IRD_SansBaseline_Coul.svg" alt="IRD"
+           >
+          <img class="deck-layout-009" src="assets/img/logo/logo_espace_dev.jpeg" alt="EspaceDEV">
+        </div>
+        <aside class="notes">I will connect three conversations: what we mean by a sustainable city, what agent-based
+          modeling actually does, and what it contributes in practice.
+          The urban framing comes first because a model only makes sense relative to a question and a boundary.
+          The applications concern tsunami evacuation, mobility and air pollution, and construction-material
+          circularity.
+          Transition: Let us begin with the distance between the city we inhabit and the city we imagine.</aside>
+      </section>
+      <section>
+        <section class="slide  deck-layout-001" data-brief-slide="2">
+          <div class="deck-layout-010">
+            <figure class="deck-layout-011">
+              <img class="deck-layout-012" src="assets/img/image2.jpg" alt="Makoko · Lagos, Nigeria"
+               >
+              <p class="deck-layout-013"
+               >
+                Makoko · Lagos, Nigeria</p>
+              <figcaption></figcaption>
+            </figure>
+            <figure class="deck-layout-011">
+              <img class="deck-layout-012" src="assets/img/image10.jpg" alt="An imagined floating neighborhood — AI-generated · not a built project"
+               >
+              <p class="deck-layout-013"
+               >
+                An AI-generated floating neighborhood</p>
+              <figcaption></figcaption>
+            </figure>
+          </div>
+          <p class="deck-layout-014"
+           >
+            Sustainable city<br><span class="deck-layout-015">Urbicidal Anthropocene</span></p>
+          <p class="deck-layout-016"
+           >
+            <a class="deck-layout-017" data-cite="wakefieldCriticalUrbanTheory2022" href="https://doi.org/10.1177/00420980211045523"
+             >[Wakefield, 2022]</a></p>
+          <aside class="notes">These two images place an inhabited waterfront beside an imagined floating neighborhood.
+            The Lagos photograph and the AI-generated image are not equivalent kinds of evidence.
+            Their contrast raises a question: can the language of sustainable cities accommodate actual livelihoods,
+            vulnerability and inequality, rather than only idealized designs?
+            Transition: Before discussing sustainability, we need to decide what we are calling a city.</aside>
+        </section>
+        <section class="slide  deck-layout-001" data-brief-slide="3" data-auto-animate data-auto-animate-id="city-definitions"
+         >
+          <h2 class="deck-layout-018">Definitions of city</h2>
+          <div class="fragment deck-layout-019" data-fragment-index="0">
+            <div class="columns deck-layout-020">
+              <div class="column deck-layout-021">
+                <div class="alert deck-layout-022" data-id="city-def-built"
+                 >Built continuity</div>
+              </div>
+              <div class="column deck-layout-023">
+                <p class="deck-layout-024"><strong>France ·
+                    INSEE</strong> <span class="deck-layout-025"><a data-cite="inseeUrbanUnit" href="https://www.insee.fr/en/metadonnees/definition/c1501">[INSEE, Urban unit]</a></span>
+                    <br>Continuous buildings, gaps ≤ 200 m; at least 2,000 inhabitants</p>
+              </div>
+            </div>
+          </div>
+          <div class="fragment deck-layout-019" data-fragment-index="1">
+            <div class="columns deck-layout-020">
+              <div class="column deck-layout-021">
+                <div class="alert deck-layout-022" data-id="city-def-admin"
+                 >Administrative boundary
+                </div>
+              </div>
+              <div class="column deck-layout-023">
+                <p class="deck-layout-024"><strong>European Union ·
+                    Eurostat </strong><span class="deck-layout-025"><a data-cite="eurostatCity" href="https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Glossary:City">[Eurostat, City]</a></span>
+                    <br>A local administrative unit with ≥ 50% of residents in urban centre(s)
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="fragment deck-layout-019" data-fragment-index="2">
+            <div class="columns deck-layout-020">
+              <div class="column deck-layout-021">
+                <div class="alert deck-layout-022" data-id="city-def-spatial"
+                 >Several spatial objects
+                </div>
+              </div>
+              <div class="column deck-layout-023">
+                <p class="deck-layout-024"><strong>UN-Habitat </strong>
+                  <span class="deck-layout-025"><a data-cite="unhabitatCity" href="https://unhabitat.org/sites/default/files/2020/06/city_definition_what_is_a_city.pdf">[UN-Habitat, What is a city?]</a></span>
+                  <br>City proper: jurisdiction · Metro: wider region · Agglomeration: built-up area</p>
+              </div>
+            </div>
+          </div>
+          <div class="fragment deck-layout-019" data-fragment-index="3">
+            <div class="columns deck-layout-020">
+              <div class="column deck-layout-021">
+                <div class="alert deck-layout-022" data-id="city-def-research"
+                 >A research object</div>
+              </div>
+              <div class="column deck-layout-023">
+                <p class="deck-layout-024"><strong>Question-dependent dimensions </strong>
+                  <span class="deck-layout-025"><a data-cite="batty2013" href="https://doi.org/10.7551/mitpress/9399.001.0001">[Batty, 2013]</a></span>
+                    <br>Population · economic activity · Infrastructure · networks · dynamics 
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="slide  deck-layout-001" data-brief-slide="2.3" data-auto-animate data-auto-animate-id="city-definitions"
+          data-auto-animate-duration="1.2">
+           <h2 class="deck-layout-018">Definitions of city</h2>
+          <div class="deck-layout-026"
+           >
+            <div class="alert deck-layout-027" data-id="city-def-built"
+             >Built
+              continuity</div>
+            <div class="alert deck-layout-027" data-id="city-def-admin"
+             >
+              Administrative boundary</div>
+            <div class="alert deck-layout-027" data-id="city-def-spatial"
+             >Several
+              spatial objects</div>
+            <div class="alert deck-layout-027" data-id="city-def-research"
+             >A
+              research object</div>
+          </div>
+          <div class="deck-layout-028">
+            <img class="deck-layout-029" src="assets/img/IPCC_AR6_WGII_UrbanDef.png"
+              alt="IPCC illustration of rural, intermediate and urban settlements"
+             >
+            <div class="alert fragment deck-layout-030" data-fragment-index="0"
+             >
+              A city / urban area is more a <i>continuum</i> connecting activities - but the primary sector - and locations - from local influence to the <i>World City</i>
+              <p>---</p>
+              <p>how it relates to climate change?</p>
+            </div>
+          </div>
+          <footer class="deck-layout-031"
+           >
+            <a data-cite="ipcc2022cities" href="https://www.ipcc.ch/report/ar6/wg2/chapter/chapter-6/">[IPCC, 2022, ch.
+              6]</a></footer>
+        </section>
+        <section class="slide  deck-layout-001" data-brief-slide="4">
+          <h2 class="deck-layout-018">Cities and climate change</h2>
+          <div class="r-stack deck-layout-032" data-phases="4">
+            <div class="fragment fade-out deck-layout-033" data-phase="0" data-fragment-index="0">
+              <div class="columns deck-layout-020">
+                <div class="column deck-layout-034">
+                  <div class="alert deck-layout-035">
+                    <strong>1 · Concentration</strong> <a class="deck-layout-036" data-cite="perrowNextCatastropheReducing2007"
+                      href="http://www.jstor.org/stable/j.ctt7t4c1"
+                     >[Perrow, 2007]</a>
+                    <p class="small fg">Population, assets, institutions<br>Economic and political activities</p>
+                  </div>
+                  <p class="deck-layout-037">Density connects people and
+                    concentrates what can be lost.</p>
+                </div>
+                <div class="column deck-layout-034">
+                  <figure class="deck-layout-038"><img class="deck-layout-039" src="assets/img/hong-kong-victoria-harbour-delso-2013.jpg"
+                      alt="Victoria Harbour and dense urban development viewed from Sky100, Hong Kong, 2013"
+                     >
+                    <figcaption class="deck-layout-040">Victoria
+                      Harbour from Sky100, Hong Kong, 2013 · <a data-cite="delso2013victoriaHarbour"
+                        href="https://commons.wikimedia.org/wiki/File:Vista_del_Puerto_de_Victoria_desde_Sky100,_Hong_Kong,_2013-08-09,_DD_10.JPG">Diego
+                        Delso</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.
+                    </figcaption>
+                  </figure>
+                </div>
+              </div>
+            </div>
+            <div class="fragment current-visible deck-layout-033" data-phase="1" data-fragment-index="0"
+             >
+              <div class="columns deck-layout-020">
+                <div class="column deck-layout-034">
+                  <div class="alert deck-layout-035">
+                    <strong>2 · Exposure and vulnerability</strong>
+                    <p class="small fg">Coasts and rivers · poverty · fragile services</p>
+                  </div>
+                  <p class="deck-layout-037">Compound hazards and cascading
+                    infrastructure failures amplify risk.</p>
+                </div>
+                <div class="column deck-layout-034"><svg class="deck-layout-041" role="img"
+                    aria-label="Crichton's risk triangle: Hazard, Vulnerability and Exposure define risk; a second triangle shows reduced exposure"
+                    viewBox="0 0 500 400"
+                   >
+                    <g>
+                      <image href="assets/img/RiskTriangle.png" x="0" y="30" width="500" height="300"
+                        preserveAspectRatio="xMidYMid meet" />
+                      <a data-cite="crichton1999risk" href="assets/citations.bib" target="_blank" rel="noopener"><text x="250"
+                          y="365" text-anchor="middle" fill="#4a6fa5" font-size="16">The Risk Triangle · [Crichton,
+                          1999]</text></a>
+                    </g>
+                  </svg></div>
+              </div>
+            </div>
+            <div class="fragment current-visible deck-layout-033" data-phase="2" data-fragment-index="1"
+             >
+              <div class="columns deck-layout-020">
+                <div class="column deck-layout-034">
+                  <div class="alert deck-layout-035">
+                    <strong>3 · Direct and indirect emissions</strong>
+                    <p class="small fg">Industry · mobility · artificialization</p>
+                  </div>
+                  <p class="deck-layout-037">Consumption also links cities to food,
+                    energy and materials produced elsewhere.</p>
+                </div>
+                <div class="column deck-layout-034">
+                  <figure class="deck-layout-038"><img class="deck-layout-042" src="assets/img/long-2021-household-emissions-fig1.png"
+                      alt="Structure of Long and colleagues’ inventory of direct fuel-use and consumption-related household emissions in Japanese cities"
+                     >
+                    <figcaption class="deck-layout-040">
+                      Household emissions inventory: dataset structure · Fig. 1, <a
+                        data-cite="long2021householdEmissions" href="https://doi.org/10.1038/s41597-021-01086-4">Long et
+                        al. (2021), Scientific Data 8, 301</a> · <a
+                        href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Unmodified.</figcaption>
+                  </figure>
+                </div>
+              </div>
+            </div>
+            <div class="fragment deck-layout-033" data-phase="3" data-fragment-index="2">
+              <div class="columns deck-layout-020">
+                <div class="column deck-layout-043">
+                  <div class="alert deck-layout-035">
+                    <strong>4 · Unequal urban footprints</strong>
+                    <p class="small fg">Size, wealth, geography and institutions matter.</p>
+                  </div>
+                  <p class="deck-layout-024"><strong>Top 100 urban areas:
+                      18%</strong><br>of the global carbon footprint in <a class="deck-layout-036" data-cite="moran2018"
+                      href="https://doi.org/10.1088/1748-9326/aac72a"
+                     >[Moran et al., 2018]</a></p>
+                  <p class="warning deck-layout-044">Global north contributes disproportionalty to GHG emissions, among other climate inequalities
+                    <a class="deck-layout-045" data-cite="li2025multiple"
+                      href="https://doi.org/10.1038/s42949-025-00302-z"
+                     >[Li et al., 2025]</a>
+                  </p>
+                </div>
+                <div class="column deck-layout-043">
+                  <figure class="deck-layout-038">
+                    <div class="deck-layout-046">
+                      <a class="deck-layout-047" href="assets/img/image50.jpg" target="_blank" rel="noopener"
+                        aria-label="Open the full city-emissions table"
+                       >
+                        <img class="deck-layout-048" src="assets/img/image50.jpg"
+                          alt="UN-Habitat-branded table listing ten city emission profiles, per-capita figures and source years"
+                         ></a>
+                      <a class="deck-layout-049" href="assets/img/image6.png" target="_blank" rel="noopener"
+                        aria-label="Open the full regional correlation table"
+                       >
+                        <img class="deck-layout-050" src="assets/img/image6.png"
+                          alt="Table 1.1: regional correlations between urbanization and per-capita carbon dioxide emissions, 1990 to 2019"
+                         ></a>
+                    </div>
+                    <figcaption class="deck-layout-040">Regional
+                      correlations and city emission profiles · <a data-cite="un-habitatWorldCitiesReport2024"
+                        href="https://unhabitat.org/wcr/">[UN-Habitat, 2024]</a></figcaption>
+                  </figure>
+                </div>
+              </div>
+            </div>
+          </div>
+          <footer class="deck-layout-031"
+           >
+            <a data-cite="ipcc2022cities" href="https://www.ipcc.ch/report/ar6/wg2/chapter/chapter-6/">[IPCC, 2022, ch.
+              6]</a> · <a data-cite="un-habitatWorldCitiesReport2024" href="https://unhabitat.org/wcr/">[UN-Habitat,
+              2024]</a> · <a data-cite="IPCC_2027_SRCities" href="https://www.ipcc.ch/report/special-report-on-climate-change-and-cities/">[SR Cities, 2027]</a></footer>
+        </section>
+        <section class="slide  deck-layout-001" data-brief-slide="5">
+          <h2 class="deck-layout-018">Global climate | Local urban processes</h2>
+          <div class="r-stack deck-layout-051" data-phases="3">
+            <div class="fragment fade-out deck-layout-033" data-phase="0" data-fragment-index="0">
+              <div class="columns deck-layout-020">
+                <div class="column deck-layout-034">
+                  <div class="alert deck-layout-035"><strong>A mismatch of
+                      scales</strong>
+                      <p class="small fg">Cities are situated and local</p>
+                      <p class="small fg">Climate is an Earth-system process</p>
+                  </div>
+                  <p class="deck-layout-037">
+                    Local Climate Zone <a class="deck-layout-045" data-cite="WANG2024102129"
+                      href="https://doi.org/10.1016/j.uclim.2024.102129"
+                     >[Wang et al., 2024]</a> ·  
+                    New European Bauhaus <a class="deck-layout-045" data-cite="CHEN2026"
+                      href="https://doi.org/10.1016/j.foar.2026.04.016"
+                     >[Chen, 2026]</a> ·  
+                    SCALE framework <a class="deck-layout-045" data-cite="lahBreakingSilosIntegrated2025"
+                      href="https://doi.org/10.1186/s42055-024-00102-w"
+                     >[Lah, 2025]</a>
+                  </p>
+                </div>
+                <div class="column deck-layout-034">
+                  <figure class="deck-layout-038"><a href="assets/img/cityScales.jpg"><img class="deck-layout-052" src="assets/img/cityScales.jpg"
+                      alt="Macro (regional and beyond), meso (urban) and micro (local) layers of an urban system linked across scales"
+                     ></a>
+                    <figcaption class="deck-layout-053">Illustration of the urban scales from 
+                      <a data-cite="yangUrbanSystemsScience2025a" href="https://doi.org/10.1177/27541223251325264">[Yang &amp; Zhang, 2025]</a></figcaption>
+                  </figure></div>
+              </div>
+            </div>
+            <div class="fragment current-visible deck-layout-033" data-phase="1" data-fragment-index="0"
+             >
+              <div class="columns deck-layout-020">
+                <div class="column deck-layout-034">
+                  <div class="alert deck-layout-035"><strong>Urban Heat
+                      Islands (UHI)</strong><br><p class="small fg">Heat storage, reduced cooling and wind
+                    corridors shape exposure in cities</p></div>
+                  <p class="warning deck-layout-044">Urban/Rural discrepancies are of 1 to 3 but up to 6C° · more than 70k death in EU during 2003 summer
+                    <a class="deck-layout-045" data-cite="ROBINE2008171"
+                      href="https://doi.org/10.1016/j.crvi.2007.12.001"
+                     >[Robin et al., 2008]</a>
+                  </p>
+                </div>
+                <div class="column deck-layout-034">
+                  <figure class="deck-layout-038"><a href="assets/img/Alexandre-Affonso.jpg"><img class="deck-layout-039" src="assets/img/Alexandre-Affonso.jpg"
+                      alt="Rural area and city compared for heat absorption and retention, plant transpiration and soil evaporation, and water penetration"
+                     ></a>
+                    <figcaption class="deck-layout-054">Illustration: Alexandre Affonso</figcaption>
+                  </figure></div>
+              </div>
+            </div>
+            <div class="fragment deck-layout-033" data-phase="2" data-fragment-index="1">
+              <div class="columns deck-layout-020">
+                <div class="column deck-layout-034">
+                  <div class="alert deck-layout-035"><strong>Urban flooding</strong>
+                    <p class="small fg">Rainfall meets soil, sealed surfaces and drainage</p>
+                    </div>
+                  <p> <span class="warning deck-layout-044">Valencia 2024</span> 
+                    <span class="deck-layout-044">a concrete reminder of
+                    flash flood event with multi-cause attribution, including DANA 
+                    <a class="deck-layout-045" data-cite="calvo-sanchoHumaninducedClimateChange2026"
+                      href="https://doi.org/10.1038/s41467-026-68929-9"
+                     >[Calvo-Sancho et al., 2026]</a> and flood/drought interactions 
+                    <a class="deck-layout-045" data-cite="PIZZORNI2024100169"
+                      href="https://doi.org/10.1016/j.cacint.2024.100169"
+                     >[Pizzorni et al., 2024]</a></span>
+                </div>
+                <div class="column deck-layout-034">
+                  <figure class="deck-layout-038"><a href="assets/img/dana-alfafar-coches-2024.jpg"><img class="deck-layout-039" src="assets/img/dana-alfafar-coches-2024.jpg"
+                      alt="Street piled with flood-damaged cars and debris after the October 2024 DANA floods near Valencia"
+                     ></a>
+                    <figcaption class="deck-layout-040">Cars piled up after the DANA floods, Valencia region, 30 Oct 2024 ·
+                      <a data-cite="ruizmasia2024danaAlfafar" href="https://commons.wikimedia.org/wiki/File:DANA_Alfafar_coches.jpg">Pabloruizmasia</a> ·
+                      <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption>
+                  </figure></div>
+              </div>
+            </div>
+          </div>
+          <footer class="deck-layout-031"
+           >
+            <a data-cite="IPCC_2027_SRCities" href="https://www.ipcc.ch/report/special-report-on-climate-change-and-cities/">[SR Cities, 2027]</a> · 
+            <a data-cite="eu_agenda_cities_2025" href="https://ec.europa.eu/regional_policy/sources/communication/2025-cities-agenda/2025-cities-agenda-communication.pdf">[EU Agenda, 2025]</a>
+            </footer>
+        </section>
+        <section class="slide  deck-layout-001" data-brief-slide="6">
+          <h2 class="deck-layout-018">Framing: Urban climate-resilient development (UCRD)</h2>
+          <div class="columns deck-layout-020">
+            <div class="column deck-layout-034">
+              <p class="fg deck-layout-055">Not three separate agendas</p>
+              <ul class="deck-layout-056">
+                <li class="fragment deck-layout-057" data-fragment-index="0"><strong>Adaptation:</strong>
+                  reduce climate risk</li>
+                <li class="fragment deck-layout-057" data-fragment-index="1"><strong>Mitigation:</strong>
+                  reduce emissions</li>
+                <li class="fragment deck-layout-057" data-fragment-index="2"><strong>Sustainable
+                    development:</strong> improve lives fairly</li>
+              </ul>
+              <p class="fragment alert deck-layout-037" data-fragment-index="3"
+               ><strong>Synergies are
+                  possible.<br>Trade-offs must be examined.</strong></p>
+            </div>
+            <div class="column deck-layout-034">
+              <figure class="deck-layout-038"><img class="deck-layout-058" src="assets/img/image21-placeholder.svg"
+                  alt="This figure is not available for public sharing. This placeholder will be replaced when the IPCC AR7 Special Report on Climate Change and Cities is published."
+                 >
+                <figcaption class="deck-layout-059"></figcaption>
+              </figure>
+            </div>
+          </div>
+          <footer class="deck-layout-031"
+           >
+            <a data-cite="IPCC_2027_SRCities" href="https://www.ipcc.ch/report/special-report-on-climate-change-and-cities/">[SR Cities, 2027]</a></footer>
+        </section>
+        <section id="sustainable-city-revisited" class="slide  deck-layout-001" data-brief-slide="sustainable-city-revisited">
+          <div class="r-stack deck-layout-060" data-phases="3">
+            <div class="fragment fade-out deck-layout-061" data-phase="0" data-fragment-index="0">
+              <figure class="deck-layout-011">
+                <img class="deck-layout-012" src="assets/img/neom.jpg" alt="Architectural visualization of Neom"
+                 >
+                <h2 class="deck-layout-062">Sustainable city</h2>
+                <figcaption class="deck-layout-013">Neom · urban future</figcaption>
+              </figure>
+              <figure class="deck-layout-011">
+                <img class="deck-layout-063" src="assets/img/oxymoron.png" alt="Diagram of the urban economy exchanging resources and waste with the ecosphere"
+                 >
+                <figcaption class="deck-layout-013">
+                  Is 'sustainable city' an oxymoron <a class="deck-layout-064" data-cite="reesSustainableCityOxymoron1997" href="https://doi.org/10.1080/13549839708725535">[Rees, 1997]</a>
+                </figcaption>
+              </figure>
+            </div>
+            <div class="fragment current-visible deck-layout-061" data-phase="1" data-fragment-index="0">
+              <figure class="deck-layout-011">
+                <img class="deck-layout-012" src="assets/img/neom.jpg" alt="Architectural visualization of Neom"
+                 >
+                <h2 class="deck-layout-062">Sustainable city</h2>
+                <figcaption class="deck-layout-013">Neom · urban future</figcaption>
+              </figure>
+              <figure class="deck-layout-065">
+                <img class="deck-layout-066" src="assets/img/NeomXplain.png" alt="Text excerpt by Hannah-Polly Williams on Neom's vision of a sustainable city"
+                 >
+              </figure>
+            </div>
+            <div class="fragment deck-layout-061" data-phase="2" data-fragment-index="1">
+              <div class="deck-layout-067">
+                <blockquote class="deck-layout-068">
+                  <p class="deck-layout-069">The Unsustainable city
+                  <a class="deck-layout-070" data-cite="bergerUnsustainableCity2014" href="https://www.mdpi.com/2071-1050/6/1/365">Berger (2014)</a></p>
+                  </p>
+                  <math class="deck-layout-071" xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="V of O at time t plus one is greater than or equal to V of O at time t">
+                    <msub><mrow><mi>V </mi><mo>(</mo><mi>O</mi><mo>)</mo></mrow><mrow><mo>(</mo><mi>t</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></msub>
+                    <mo>&#x2265;</mo>
+                    <msub><mrow><mi>V </mi><mo>(</mo><mi>O</mi><mo>)</mo></mrow><mi>t</mi></msub>
+                  </math>
+                  <p class="deck-layout-072">A system's valued output <i>O</i> must not decline over time. Its “net worth” need not be economic: it depends on the value function <i>V</i>.
+                  <a class="deck-layout-070" data-cite="gallopin2003systems" href="https://www.cepal.org/en/publications/5759-systems-approach-sustainability-and-sustainable-development">Gallopín (2003)</a></p>
+                  <img class="deck-layout-073" src="assets/img/unsustainablecity.png" alt="Diagrams contrasting sustainable and unsustainable resource use and asset trajectories over time"
+                   >
+                </blockquote>
+              </div>
+              <figure class="deck-layout-011">
+                <img class="deck-layout-063" src="assets/img/oxymoron.png" alt="Diagram of the urban economy exchanging resources and waste with the ecosphere"
+                 >
+                <figcaption class="deck-layout-013">
+                  Is 'sustainable city' an oxymoron? <a class="deck-layout-064" data-cite="reesSustainableCityOxymoron1997" href="https://doi.org/10.1080/13549839708725535">[Rees, 1997]</a>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+          <aside class="notes">The Neom visualization brings us back to the promise of a sustainable urban future, while
+            Rees asks whether a city can be called sustainable without considering its wider resource and waste flows.
+            The text excerpt presents Neom's own vision, rather than evidence that this vision has been achieved.
+            Paraphrasing Gallopín, sustainability means that a chosen valuation of a system's outputs does not decline
+            over time, and that valuation need not be purely economic.
+            Transition: Assessment therefore requires us to make the system boundary, valued outputs and criteria explicit.</aside>
+        </section>
+        <section class="slide  deck-layout-001" data-brief-slide="7">
+          <h2 class="deck-layout-018">From framing to assessment</h2>
+          <div class="columns deck-layout-074">
+            <div class="column deck-layout-075">
+              <p class="deck-layout-076"><strong>Assessment frameworks</strong>
+              </p>
+              <div class="columns deck-layout-077">
+                <div class="column deck-layout-078">
+                  <p class="deck-layout-079"><span class="fg">SDG 11:</span><br>10
+                    targets · 16 indicators<br><span class="deck-layout-025"><a data-cite="sdg11Metadata"
+                        href="https://unstats.un.org/sdgs/metadata/?Text=&amp;Goal=11&amp;Target=">[UNSD, Goal 11
+                        indicators]</a></span></p>
+                  <p class="deck-layout-079"><span class="fg">ISO
+                      37120:</span><br>Comparable services and quality-of-life indicators<br><span class="deck-layout-025"
+                     ><a data-cite="iso37120"
+                        href="https://www.iso.org/standard/68498.html">[ISO 37120:2018]</a></span></p>
+                </div>
+                <div class="column deck-layout-034">
+                  <figure class="deck-layout-038"><img class="deck-layout-080" src="assets/img/ISO%2037120.png"
+                      alt="Supplied overview of the ISO 37120, 37122 and 37123 indicator families"
+                     >
+                    <figcaption class="deck-layout-059"></figcaption>
+                  </figure>
+                </div>
+              </div>
+              <p class="warning fragment deck-layout-081" data-fragment-index="0"
+               >
+                Comparing evaluations creates unintended consequences for <br> sustainability assessment · "<i>being more sustainalbe</i>" </p>
+            </div>
+            <div class="column deck-layout-034">
+              <p class="fragment deck-layout-076" data-fragment-index="1"><strong>What do we choose to
+                  represent?</strong></p>
+              <p class="fragment deck-layout-082" data-fragment-index="1">Triple Bottom Line (TBL) managerial 
+                  <span class="highlight">bullshit</span> <br> social · economic ·
+                environmental<br>
+                <span class="deck-layout-025">The bullshit <a data-cite="zengUrbanResilienceUrban2022"
+                    href="https://doi.org/10.3390/su14052481">[Zeng et al., 2022]</a> explained in
+                    <a data-cite="srivastavaCriticismTripleBottom2022" href="https://doi.org/10.1057/s41299-021-00111-x">[Srivastava et al., 2022]</a></span>
+                    </p>
+              <p class="fg fragment deck-layout-082" data-fragment-index="2">A working five-dimension
+                synthesis</p>
+              <p class="fragment deck-layout-083" data-fragment-index="2"
+               >
+                Biodiversity & green space</p>
+              <p class="fragment deck-layout-083" data-fragment-index="2"
+               >
+                Social development, equity & health</p>
+              <p class="fragment deck-layout-083" data-fragment-index="2"
+               >
+                Emissions, air quality & hazards</p>
+              <p class="fragment deck-layout-083" data-fragment-index="2"
+               >
+                Infrastructure, governance & productivity</p>
+              <p class="fragment deck-layout-083" data-fragment-index="2"
+               >
+                Housing, transport & food</p>
+            </div>
+          </div>
+          <aside class="notes">SDG 11 organizes ten targets, and the current UN metadata repository lists sixteen
+            indicators.
+            ISO 37120 standardizes service and quality-of-life indicators, but standardization does not by itself
+            establish sustainability or causal progress.
+            The Triple Bottom Line is a useful organizational lens in Zeng and colleagues' review, not proof that three
+            dimensions exhaust urban sustainability.
+            The five dimensions here are my working synthesis, with overlaps that we should make explicit rather than
+            hide.
+            Transition: A framework still does not determine a model until we specify what it is meant to do.</aside>
+        </section>
+        <section class="slide  deck-layout-001" data-brief-slide="8">
+          <h2 class="deck-layout-018">A model of the city—for which purpose?</h2>
+          <div class="columns deck-layout-020">
+            <div class="column deck-layout-034">
+              <p class="alert deck-layout-024">One objective can still
+                require several models</p>
+              <ul class="deck-layout-056">
+                <li class="fragment deck-layout-057" data-fragment-index="0"><strong>Systemic:</strong> parts,
+                  interactions and organizational regularities</li>
+                <li class="fragment deck-layout-057" data-fragment-index="1"><strong>Metabolic:</strong> stocks
+                  and flows of resources</li>
+                <li class="fragment deck-layout-057" data-fragment-index="2"><strong>Sectoral:</strong>
+                  transport, housing, water and other networks</li>
+              </ul>
+              <p class="fragment fg deck-layout-024" data-fragment-index="3"
+               >Our common frame: the IPCC infrastructure
+                approach.</p>
+            </div>
+            <div class="column deck-layout-034">
+              <figure class="deck-layout-038"><img class="deck-layout-052" src="assets/img/IPCC_CityModel-placeholder.svg"
+                  alt="This figure is not available for public sharing. This placeholder will be replaced when the IPCC AR7 Special Report on Climate Change and Cities is published."
+                 >
+                <figcaption class="deck-layout-059">Urban systems within and
+                  interacting with cities · <a data-cite="IPCC_2027_SRCities" href="https://www.ipcc.ch/report/special-report-on-climate-change-and-cities/">[SR Cities, 2027]</a>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+          <footer class="deck-layout-031"
+           >
+            <a data-cite="ipcc2022cities" href="https://www.ipcc.ch/report/ar6/wg2/chapter/chapter-6/">[IPCC, 2022, ch.
+              6]</a> · <a data-cite="batty2013" href="https://doi.org/10.7551/mitpress/9399.001.0001">[Batty, 2013]</a>
+          </footer>
+          <aside class="notes">A city model is a purposeful representation rather than a synthesis of everything we know
+            about cities.
+            Systemic, metabolic and sectoral approaches emphasize different kinds of structure and dynamics.
+            The IPCC infrastructure framing brings together environment, grey infrastructure, socio-economic systems and
+            governance or capabilities, within cities and in their external relationships.
+            Transition: Agent-based modeling can offer a common language for representing some of those relationships.
+          </aside>
+        </section>
+      </section>
+      <section>
+        <section class="slide section-slide deck-layout-001" data-brief-slide="10">
+          <h2 class="deck-layout-018">Agent-based modeling</h2>
+          <aside class="notes">We have established why cities are difficult to delimit and why their climate
+            relationships cross scales.
+            I now turn from that urban framing to the basic ideas of agent-based modeling.
+            The aim is to make the entities, assumptions and sources of collective behavior understandable before
+            discussing software.
+            Transition: We can locate ABM at the intersection of several intellectual traditions.</aside>
+        </section>
+        <section class="slide  deck-layout-001" data-brief-slide="11">
+          <h2 class="deck-layout-018">Three intellectual roots</h2>
+          <div class="columns deck-layout-020">
+            <div class="column deck-layout-034">
+              <p class="fragment deck-layout-024" data-fragment-index="0">
+                <strong>Artificial intelligence:</strong> An intelligent entity versus Distributed-AI where intelligence
+                comes from the collective.</p>
+              <p class="fragment deck-layout-024" data-fragment-index="1">
+                <strong>Multi-agent systems:</strong> interacting software or robotic agents in a shared environment.
+              </p>
+              <p class="fragment deck-layout-024" data-fragment-index="2">
+                <strong>Complex systems:</strong> cross-disciplinary study of collective dynamics, such as flocking.</p>
+            </div>
+            <div class="column deck-layout-034"><svg class="deck-layout-084" role="img"
+                aria-label="Equilateral triangle positioning ABM between AI, multi-agent systems and complex systems"
+                viewBox="-25 -35 490 450"
+               >
+                <clipPath id="root-clip-abm"><path d="M220 60 L70 320 L370 320 Z" /></clipPath>
+                <image href="assets/img/abm-3d-environment-easypeasy.png" x="70" y="60" width="300" height="260"
+                  preserveAspectRatio="xMidYMid slice" clip-path="url(#root-clip-abm)" />
+                <path d="M220 60 L70 320 L370 320 Z" fill="none" stroke="#91a9c2" stroke-width="3" /><text class="deck-layout-085" x="220"
+                  y="250" text-anchor="middle" fill="#1b365d">ABM</text>
+                <g class="fragment" data-fragment-index="0">
+                  <clipPath id="root-clip-0"><circle cx="220" cy="60" r="85" /></clipPath>
+                  <image href="assets/img/root-ai-circle.jpg" x="135" y="-25" width="170" height="170" preserveAspectRatio="xMidYMid slice" clip-path="url(#root-clip-0)" />
+                  <circle cx="220" cy="60" r="85" fill="none" stroke="#4a6fa5" stroke-width="4" /><text class="deck-layout-086" x="220" y="69" text-anchor="middle" fill="white">
+                    <tspan x="220" dy="0">AI</tspan>
+                  </text>
+                </g>
+                <g class="fragment" data-fragment-index="1">
+                  <clipPath id="root-clip-1"><circle cx="70" cy="320" r="85" /></clipPath>
+                  <image href="assets/img/root-mas-robocup-circle.jpg" x="-15" y="235" width="170" height="170" preserveAspectRatio="xMidYMid slice" clip-path="url(#root-clip-1)" />
+                  <circle cx="70" cy="320" r="85" fill="none" stroke="#4a6fa5" stroke-width="4" /><text class="deck-layout-086" x="70" y="329" text-anchor="middle" fill="white">
+                    <tspan x="70" dy="0">MAS</tspan>
+                  </text>
+                </g>
+                <g class="fragment" data-fragment-index="2">
+                  <clipPath id="root-clip-2"><circle cx="370" cy="320" r="85" /></clipPath>
+                  <image href="assets/img/root-complex-starlings-circle.jpg" x="285" y="235" width="170" height="170" preserveAspectRatio="xMidYMid slice" clip-path="url(#root-clip-2)" />
+                  <circle cx="370" cy="320" r="85" fill="none" stroke="#4a6fa5" stroke-width="4" /><text class="deck-layout-086" x="370" y="314" text-anchor="middle" fill="white">
+                    <tspan x="370" dy="0">Complex</tspan>
+                    <tspan x="370" dy="28">systems</tspan>
+                  </text>
+                </g>
+              </svg></div>
+          </div>
+          <footer class="deck-layout-031"
+           >
+            <a data-cite="reynolds1987" href="https://doi.org/10.1145/37401.37406">[Reynolds, 1987]</a>
+              | Images: <a data-cite="easypeasy2025abm" href="https://easy-peasy.ai/ai-image-generator/images/agent-based-modeling-computer-science-interactive-3d-environment">Easy-Peasy.AI</a> (AI-generated)
+              <g class="fragment" data-fragment-index="0">
+              <a data-cite="mikemacmarketing2018ai" href="https://www.vpnsrus.com">via www.vpnsrus.com</a> (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>)</g>
+              <g class="fragment" data-fragment-index="1">
+               · RoboCup, Inria </g>
+              <g class="fragment" data-fragment-index="2">
+               · <a data-cite="baxter2008starlings" href="https://commons.wikimedia.org/wiki/File:A_wedge_of_starlings_-_geograph.org.uk_-_1069366.jpg">Walter Baxter</a> (<a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>)</g>
+          </footer>
+          <aside class="notes">Artificial intelligence can focus on the behavior of one entity, whereas distributed
+            approaches ask how capacities may arise through a collective.
+            Multi-agent systems study interacting real or virtual agents and connect software engineering with fields
+            such as robotics.
+            Complex-systems research crosses biology, mathematics, computing and other disciplines to study patterns
+            such as flocking.
+            Transition: The same basic modeling idea consequently appears in very different applications.</aside>
+        </section>
+        <section class="slide  deck-layout-001" data-brief-slide="12" data-auto-animate data-auto-animate-id="examples-mosaic" data-auto-animate-duration="1.2">
+          <h2 class="deck-layout-018">Different examples, one generative idea</h2>
+          <div class="r-stack deck-layout-087" data-phases="5">
+            <div class="fragment fade-out deck-layout-033" data-phase="0" data-fragment-index="0">
+              <div class="columns deck-layout-020">
+                <div class="column deck-layout-034">
+                  <div class="alert deck-layout-035"><strong>Crowds in
+                      cinema</strong><p class="small fg">Individually animated characters generate a collective scene<br><em>Example:
+                      Massive in The Lord of the Rings.</em></p></div>
+                  <p class="deck-layout-025"><a data-cite="thompson2006"
+                      href="https://doi.org/10.1163/9789401201513_021">[Thompson, 2006]</a></p>
+                </div>
+                <div class="column deck-layout-043">
+                  <figure class="deck-layout-038"><a href="assets/img/MASSIVEagents.jpg"><img class="deck-layout-088" data-id="example-crowd" src="assets/img/MASSIVEagents.jpg" alt="Crowd of individually animated MASSIVE agents"
+                     ></a>
+                    <figcaption class="deck-layout-040">MASSIVE crowd agents</figcaption>
+                  </figure></div>
+              </div>
+            </div>
+            <div class="fragment current-visible deck-layout-033" data-phase="1" data-fragment-index="0"
+             >
+              <div class="columns deck-layout-020">
+                <div class="column deck-layout-034">
+                  <div class="alert deck-layout-035"><strong>Traffic design and
+                      management</strong><p class="small fg">Vehicles and pedestrians interact on road networks<br><em>Example:
+                      SUMO</em></p></div>
+                  <p class="deck-layout-025"><a data-cite="sumoDocs" href="https://sumo.dlr.de/docs/">[DLR, SUMO
+                      documentation]</a></p>
+                </div>
+                <div class="column deck-layout-043">
+                  <figure class="deck-layout-038"><a href="assets/img/sumo-screenshot-1.png"><img class="deck-layout-088" data-id="example-traffic" src="assets/img/sumo-screenshot-1.png" alt="SUMO traffic simulation screenshot"
+                     ></a>
+                    <figcaption class="deck-layout-040">SUMO traffic simulation</figcaption>
+                  </figure></div>
+              </div>
+            </div>
+            <div class="fragment current-visible deck-layout-033" data-phase="2" data-fragment-index="1"
+             >
+              <div class="columns deck-layout-020">
+                <div class="column deck-layout-034">
+                  <div class="alert deck-layout-035"><strong>Population
+                      ecology</strong><p class="small fg">Local encounters connect feeding, reproduction and mortality<br><em>Example:
+                      predator–prey models</em></p></div>
+                  <p class="deck-layout-025"><a data-cite="netlogoPredation"
+                      href="https://ccl.northwestern.edu/netlogo/models/WolfSheepPredation">[Wilensky, 1997, Wolf Sheep
+                      Predation]</a></p>
+                </div>
+                <div class="column deck-layout-043">
+                  <figure class="deck-layout-038"><a href="assets/img/keystagewiki-foodweb2.png"><img class="deck-layout-088" data-id="example-ecology" src="assets/img/keystagewiki-foodweb2.png" alt="Food web linking producers, herbivores and predators"
+                     ></a>
+                    <figcaption class="deck-layout-040">Food web · Image: <a data-cite="keystagewiki2025foodweb" href="https://keystagewiki.com/image-viewer/?f=FoodWeb2.png">KeyStageWiki</a>, <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a></figcaption>
+                  </figure></div>
+              </div>
+            </div>
+            <div class="fragment current-visible deck-layout-033" data-phase="3" data-fragment-index="2"
+             >
+              <div class="columns deck-layout-020">
+                <div class="column deck-layout-034">
+                  <div class="alert deck-layout-035">
+                    <strong>Epidemiology</strong><p class="small fg">Disease states belong to individuals with structured
+                    contacts<br><em>Example: COVID-19 intervention microsimulation</em></p></div>
+                  <p class="deck-layout-025"><a data-cite="ferguson2020" href="https://doi.org/10.25561/77482">[Ferguson
+                      et al., 2020, Report 9]</a></p>
+                </div>
+                <div class="column deck-layout-043">
+                  <figure class="deck-layout-038"><a href="assets/img/herd-immunity-tkarcher-2017.png"><img class="deck-layout-088" data-id="example-epidemiology" src="assets/img/herd-immunity-tkarcher-2017.png" alt="Herd immunity: spread of a contagious disease with no, some or most of the population immunized"
+                     ></a>
+                    <figcaption class="deck-layout-040">Herd immunity · <a data-cite="tkarcher2017herdImmunity" href="https://commons.wikimedia.org/wiki/File:Herd_immunity.svg">Tkarcher</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption>
+                  </figure></div>
+              </div>
+            </div>
+            <div class="fragment deck-layout-033" data-phase="4" data-fragment-index="3">
+              <div class="columns deck-layout-020">
+                <div class="column deck-layout-034">
+                  <div class="alert deck-layout-035"><strong>Agriculture and land
+                      use</strong><p class="small fg">Farmers' decisions interact with crops and shared water<br><em>Example:
+                      MAELIA.</em></p></div>
+                  <p class="deck-layout-025"><a data-cite="maelia2014"
+                      href="https://doi.org/10.1007/978-3-642-54783-6_6">[Gaudou et al., 2014, MAELIA]</a></p>
+                </div>
+                <div class="column deck-layout-043">
+                  <figure class="deck-layout-038"><a href="assets/img/slpf.png"><img class="deck-layout-088" data-id="example-land-use" src="assets/img/slpf.png" alt="Land-use integrated modeling"
+                     ></a>
+                    <figcaption class="deck-layout-040">FAO framework</figcaption>
+                  </figure></div>
+              </div>
+            </div>
+          </div>
+          <aside class="notes">Crowd animation, traffic, ecology, epidemiology and land-use modeling all make use of
+            individually represented entities.
+            Their decisions and interactions can be inspected or redesigned separately rather than encoded only as a
+            global aggregate equation.
+            A collective pattern is emergent in the modeling sense when that pattern is generated through local
+            mechanisms rather than directly imposed as the outcome.
+            This does not remove global constraints, environmental processes or modeler choices from the simulation.
+            Transition: Let us bring these examples together around their shared generative idea.</aside>
+        </section>
+        <section class="slide  deck-layout-001" data-brief-slide="12" data-auto-animate data-auto-animate-id="examples-mosaic" data-auto-animate-duration="1.2">
+          <h2 class="deck-layout-018">Different examples, one generative idea</h2>
+          <div class="deck-layout-089">
+            <figure class="deck-layout-090">
+              <a href="assets/img/MASSIVEagents.jpg"><img class="deck-layout-091" data-id="example-crowd" src="assets/img/MASSIVEagents.jpg"
+                  alt="Crowd of individually animated MASSIVE agents"
+                 ></a>
+            </figure>
+            <figure class="deck-layout-092">
+              <a href="assets/img/sumo-screenshot-1.png"><img class="deck-layout-093" data-id="example-traffic" src="assets/img/sumo-screenshot-1.png"
+                  alt="SUMO traffic simulation screenshot"
+                 ></a>
+            </figure>
+            <figure class="deck-layout-094">
+              <a href="assets/img/herd-immunity-tkarcher-2017.png"><img class="deck-layout-095" data-id="example-epidemiology" src="assets/img/herd-immunity-tkarcher-2017.png"
+                  alt="Herd immunity: spread of a contagious disease with varying immunization"
+                 ></a>
+            </figure>
+            <figure class="deck-layout-096">
+              <a href="assets/img/keystagewiki-foodweb2.png"><img class="deck-layout-097" data-id="example-ecology" src="assets/img/keystagewiki-foodweb2.png"
+                  alt="Food web linking producers, herbivores and predators"
+                 ></a>
+            </figure>
+            <figure class="deck-layout-098">
+              <a href="assets/img/slpf.png"><img class="deck-layout-099" data-id="example-land-use" src="assets/img/slpf.png"
+                  alt="FAO framework for land-use integrated modeling"
+                 ></a>
+            </figure>
+          </div>
+          <p class="warning center deck-layout-024"><strong>Autonomous local entities + interactions → collective outcomes</strong></p>
+          <footer class="deck-layout-100">
+            Food web: <a data-cite="keystagewiki2025foodweb" href="https://keystagewiki.com/image-viewer/?f=FoodWeb2.png">KeyStageWiki</a>,
+            <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> ·
+            Herd immunity: <a data-cite="tkarcher2017herdImmunity" href="https://commons.wikimedia.org/wiki/File:Herd_immunity.svg">Tkarcher</a>,
+            <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
+          </footer>
+          <aside class="notes">These examples share the idea of representing local entities and their interactions,
+            even though their purposes and levels of detail differ.
+            The collective outcome is generated through those mechanisms rather than prescribed as a global result.
+            This common principle does not mean that all applications need the same assumptions or complexity.
+            Transition: The appropriate amount of detail depends on what the model is useful for.</aside>
+        </section>
+        <section class="slide  deck-layout-001" data-brief-slide="13" data-auto-animate data-vertical-align-top>
+          <h2 class="deck-layout-018" data-id="box-title">Useful—for which purpose?</h2>
+          <div class="deck-layout-101">
+            <div class="deck-layout-102"><span class="deck-layout-103" data-id="box-all"
+               >“All</span><span class="deck-layout-104" data-id="box-ab">agent-based</span><span
+                data-id="box-rest">models are wrong,</span></div>
+            <div data-id="box-useful">but some are useful” <a class="deck-layout-025" data-cite="box1976science" href="https://doi.org/10.1080/01621459.1976.10480949">[Box, 1976]</a></div>
+          </div>
+          <aside class="notes">George Box reminded statisticians that every model simplifies reality and is therefore
+            wrong in some respect.
+            The real question is whether a given simplification is useful for a stated purpose.
+            I would like to apply the same reminder to our own field.
+            Transition: So let me make one small change to his sentence.</aside>
+        </section>
+        <section class="slide  deck-layout-001" data-brief-slide="13" data-auto-animate data-vertical-align-top>
+          <h2 class="deck-layout-018" data-id="box-title">Useful—for which purpose?</h2>
+          <div class="deck-layout-101">
+            <div class="deck-layout-102"><span class="deck-layout-103" data-id="box-all"
+               >“All</span><span class="deck-layout-105" data-id="box-ab">agent-based</span><span
+                data-id="box-rest">models are wrong,</span></div>
+            <div data-id="box-useful">but some are useful” <a class="deck-layout-025" data-cite="box1976science" href="https://doi.org/10.1080/01621459.1976.10480949">[Box, 1976]</a></div>
+          </div>
+          <div class="columns deck-layout-020">
+            <div class="column deck-layout-106">
+              <div class="fragment deck-layout-107" data-fragment-index="0"
+               ><strong class="note deck-layout-108">KISS ·
+                  Understand</strong><br>Simple mechanisms: homophily → segregation;<br>bounded confidence → polarized
+                opinions.<br><span class="deck-layout-109"><a data-cite="schelling1971"
+                    href="https://doi.org/10.1080/0022250X.1971.9989794">[Schelling, 1971]</a> · <a
+                    data-cite="hegselmann2002" href="https://www.jasss.org/5/3/2.html">[Hegselmann &amp; Krause,
+                    2002]</a></span></div>
+              <div class="fragment deck-layout-107" data-fragment-index="1"
+               ><strong class="note deck-layout-108">KIDS ·
+                  Support decisions</strong><br>Descriptive, data-rich models: COVID-19 interventions;<br>Lubrizol / ESCAPE
+                protective advice (workshop example).<br><span class="deck-layout-109"><a data-cite="edmonds2005"
+                    href="https://doi.org/10.1007/978-3-540-32243-6_11">[Edmonds &amp; Moss, 2005]</a> · <a
+                    data-cite="ferguson2020" href="https://doi.org/10.25561/77482">[Ferguson et al., 2020, Report
+                    9]</a></span></div>
+              <div class="fragment deck-layout-107" data-fragment-index="2"
+               ><strong class="note deck-layout-108">KILT ·
+                  Build shared understanding</strong><br>A model can be a temporary learning instrument:<br>Lower-Amazon
+                fisheries agreements · Fishbanks.<br><span class="deck-layout-109"><a data-cite="lepage2018"
+                    href="https://doi.org/10.1007/978-3-319-91587-6_11">[Le Page &amp; Perrotton, 2018, KILT]</a> · <a
+                    data-cite="fishbanks"
+                    href="https://mitsloan.mit.edu/teaching-resources-library/fishbanks-a-renewable-resource-management-simulation">[MIT
+                    Sloan, Fishbanks]</a></span></div>
+            </div>
+            <div class="column r-stack deck-layout-043">
+              <figure class="fragment current-visible deck-layout-038" data-fragment-index="0"><a href="assets/img/schelling-blaqdolphin-2020.gif"><img class="deck-layout-110"
+                    src="assets/img/schelling-blaqdolphin-2020.gif" alt="Animated Schelling segregation model going from random to segregated groups"
+                   ></a>
+                <figcaption class="deck-layout-040">Schelling segregation model · <a data-cite="blaqdolphin2020schelling" href="https://commons.wikimedia.org/wiki/File:Schellings.gif">Blaqdolphin</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption>
+              </figure>
+              <figure class="fragment current-visible deck-layout-038" data-fragment-index="1"><a href="assets/img/KIDS_comokit.jpg"><img class="deck-layout-110"
+                    src="assets/img/KIDS_comokit.jpg" alt="COMOKIT simulation of COVID-19 intervention scenarios with infection curves and maps"
+                   ></a>
+                <figcaption class="deck-layout-040">COMOKIT: COVID-19 intervention scenarios</figcaption>
+              </figure>
+              <figure class="fragment deck-layout-038" data-fragment-index="2"><a href="assets/img/bonds-lower-amazon-1200.jpg"><img class="deck-layout-110"
+                    src="assets/img/bonds-lower-amazon-1200.jpg" alt="Local community members playing a participatory board game on fisheries in the lower Amazon wetlands"
+                   ></a>
+                <figcaption class="deck-layout-040">BONDS participatory game with local communities of the Curuai lower-Amazon wetlands</figcaption>
+              </figure>
+            </div>
+          </div>
+          <aside class="notes">I am adapting Box's aphorism here; the inserted phrase agent-based is not part of his
+            original wording.
+            KISS emphasizes explanatory simplicity, while KIDS argues for descriptive adequacy when the problem demands
+            it, and these are orientations rather than a strict taxonomy.
+            A bounded-confidence model can produce polarization without establishing that all extremism has the same
+            mechanism.
+            Fishbanks illustrates learning through simulation; the lower-Amazon fisheries and Lubrizol or ESCAPE cases
+            are workshop examples, not quantified findings claimed here.
+            Transition: Across these purposes, what is the activity we call agent-based modeling?</aside>
+        </section>
+        <section class="slide  deck-layout-001" data-auto-animate data-vertical-align-top>
+          <h2 class="deck-layout-018" data-id="box-title">Useful—for which purpose?</h2>
+          <div class="deck-layout-101">
+            <div class="deck-layout-102"><span class="deck-layout-103" data-id="box-all"
+               >“All</span><span class="deck-layout-105" data-id="box-ab">agent-based</span><span
+                data-id="box-rest">models are wrong,</span></div>
+            <div data-id="box-useful">but some are useful” <a class="deck-layout-025" data-cite="box1976science" href="https://doi.org/10.1080/01621459.1976.10480949">[Box, 1976]</a></div>
+          </div>
+          <div class="deck-layout-111">
+            <img class="deck-layout-112" src="assets/img/fightcartoon.jpg" alt="Fight cartoon illustrating a feature of agent-based modelling"
+             >
+            <div class="deck-layout-113">Equation</div>
+            <div class="deck-layout-114">Pseudocode</div>
+            <div class="deck-layout-115">Text</div>
+            <div class="deck-layout-116">Diagrams</div>
+            <div class="deck-layout-117">Demographics</div>
+            <div class="deck-layout-118"><i>Feelings</i></div>
+            <div class="deck-layout-119">Human input</div>
+          </div>
+          <p class="alert center deck-layout-120">“Unlike most other modeling approaches, there is nothing inherently quantitative about ABM” · <a data-cite="yangGETTINGAWAYNUMBERS2008" href="https://doi.org/10.1142/S0219525908001556">[Yang &amp; Gilbert, 2008]</a></p>
+          <aside class="notes">The cartoon leaves room to add the feature you want to emphasize. Yang and Gilbert argue that agent-based models can represent qualitative as well as quantitative information. The statement challenges the assumption that an ABM must be built only from numerical data. Transition: We can now look at the practical steps involved in designing an ABM.</aside>
+        </section>
+         <section class="slide  deck-layout-001" data-brief-slide="14">
+          <h2 class="deck-layout-018">From the idea to the agent-based model</h2>
+          <p class="deck-layout-121">An ABM is <span class="fragment"
+              data-fragment-index="0"><span class="fragment highlight-current-blue" data-fragment-index="0">a conceptual
+                object</span> </span><span class="fragment" data-fragment-index="1"><span
+                class="fragment highlight-current-blue" data-fragment-index="1">that symbolically represents a
+                system,</span> </span><span class="fragment" data-fragment-index="2"><span
+                class="fragment highlight-current-blue" data-fragment-index="2"> encoded in a computer program</span>
+            </span><span class="fragment" data-fragment-index="3"><span class="fragment highlight-current-blue"
+                data-fragment-index="3"> to simulate</span> </span><span class="fragment" data-fragment-index="4"><span
+                class="fragment highlight-current-blue" data-fragment-index="4"> and to explore in silico</span>
+            </span><span class="fragment" data-fragment-index="5"><span class="fragment highlight-current-blue"
+                data-fragment-index="5">the consequences of its constitutive hypotheses.</span> </span></p>
+          <div class="r-stack deck-layout-122">
+            <p class="fragment current-visible deck-layout-123" data-fragment-index="0">Narratives, diagrams and rules
+              organize the hypotheses.</p>
+            <p class="fragment current-visible deck-layout-123" data-fragment-index="1">Texts, images and pseudocode
+              make the representation explicit.</p>
+            <p class="fragment current-visible deck-layout-123" data-fragment-index="2">A codebase, APIs and software
+              implement those hypotheses.</p>
+            <p class="fragment current-visible deck-layout-123" data-fragment-index="3">A computer unfolds the model's
+              dynamics through time.</p>
+            <p class="fragment current-visible deck-layout-123" data-fragment-index="4">Runs compare parameter values,
+              assumptions and alternative versions.</p>
+            <p class="fragment  deck-layout-123" data-fragment-index="5">Agent decisions making and interactions can
+              give rise to meso- and macro-level outcomes.</p>
+          </div>
+          <!-- Lucide icons v1.72.0, ISC License.
+            Copyright (c) for portions of Lucide are held by Cole Bemis 2013-2022 as part of Feather (MIT).
+            All other copyright (c) for Lucide are held by Lucide Contributors 2022.
+            Permission to use, copy, modify, and/or distribute this software for any
+            purpose with or without fee is hereby granted, provided that the above
+            copyright notice and this permission notice appear in all copies.
+            THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+            WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+            MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+            ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+            WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+            ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+            OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+          -->
+          <svg class="experiment-icons deck-layout-124" viewBox="0 -35 960 185"
+           
+            fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <defs>
+              <marker id="experiment-feedback-arrow" viewBox="0 0 10 10" refX="8" refY="5"
+                markerWidth="4" markerHeight="4" markerUnits="strokeWidth" orient="auto-start-reverse">
+                <path d="M2 2 L8 5 L2 8" stroke-width="2.5" />
+              </marker>
+              <g id="experiment-lightbulb">
+                <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5M9 18h6M10 22h4" />
+              </g>
+              <g id="experiment-scroll">
+                <path d="M15 12h-5M15 8h-5M19 17V5a2 2 0 0 0-2-2H4" />
+                <path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3" />
+              </g>
+              <g id="experiment-monitor">
+                <rect width="20" height="14" x="2" y="3" rx="2" /><path d="M8 21h8M12 17v4" />
+              </g>
+              <g id="experiment-monitor-cog">
+                <path d="M12 17v4M8 21h8M22 13v2a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7" />
+                <path d="m14.305 7.53.923-.382" /><path d="m15.228 4.852-.923-.383" />
+                <path d="m16.852 3.228-.383-.924" /><path d="m16.852 8.772-.383.923" />
+                <path d="m19.148 3.228.383-.924" /><path d="m19.53 9.696-.382-.924" />
+                <path d="m20.772 4.852.924-.383" />
+                <path d="m20.772 7.148.924.383" /><circle cx="18" cy="6" r="3" />
+              </g>
+              <g id="experiment-graph">
+                <path d="m12.342 9.316 1.764-3.527" /><path d="m12.59 14.545 2.35 3.759" />
+                <path d="m13.982 12.332 4.03.447M5.414 17.586 8.88 14.12M9.025 9.742 5.317 5.505" />
+                <circle cx="11" cy="12" r="3" /><circle cx="15" cy="4" r="2" />
+                <circle cx="16" cy="20" r="2" /><circle cx="20" cy="13" r="2" />
+                <circle cx="4" cy="19" r="2" /><circle cx="4" cy="4" r="2" />
+              </g>
+              <g id="experiment-file-question">
+                <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2zM9 9.5a3 2.5 0 016 0c0 2-2 2-3 3.5M12 17h.01" />
+              </g>
+              <g id="experiment-chevron"><path d="m9 18 6-6-6-6" /></g>
+            </defs>
+            <g class="fragment" data-fragment-index="0" role="img" aria-label="Lightbulb: conceptualize">
+              <use href="#experiment-lightbulb" transform="translate(20 25) scale(4.1667)" />
+            </g>
+            <g class="fragment" data-fragment-index="1" role="img" aria-label="Scroll text: formalize">
+              <use href="#experiment-chevron" transform="translate(136 63)" />
+              <use href="#experiment-scroll" transform="translate(180 25) scale(4.1667)" />
+            </g>
+            <g class="fragment" data-fragment-index="2" role="img" aria-label="Monitor: implement the formal description">
+              <use href="#experiment-chevron" transform="translate(296 63)" />
+              <use href="#experiment-monitor" transform="translate(340 25) scale(4.1667)" />
+              <g class="experiment-scroll-copy"><use href="#experiment-scroll" /></g>
+            </g>
+            <g class="fragment" data-fragment-index="3" role="img" aria-label="Monitor with cog: simulate">
+              <use href="#experiment-monitor-cog" transform="translate(500 25) scale(4.1667)" />
+            </g>
+            <g class="fragment" data-fragment-index="4" role="img" aria-label="Star graph: explore multiple simulation configurations">
+              <use href="#experiment-chevron" transform="translate(616 63)" />
+              <use href="#experiment-graph" transform="translate(660 25) scale(4.1667)" />
+              <g class="experiment-monitor-copy deck-layout-125"><use href="#experiment-monitor-cog" /></g>
+              <g class="experiment-monitor-copy deck-layout-126"><use href="#experiment-monitor-cog" /></g>
+              <g class="experiment-monitor-copy deck-layout-127"><use href="#experiment-monitor-cog" /></g>
+              <g class="experiment-monitor-copy deck-layout-128"><use href="#experiment-monitor-cog" /></g>
+              <g class="experiment-monitor-copy deck-layout-129"><use href="#experiment-monitor-cog" /></g>
+            </g>
+            <g class="fragment" data-fragment-index="5" role="img" aria-label="File question mark: interpret consequences">
+              <use href="#experiment-chevron" transform="translate(786 63)" />
+              <use href="#experiment-file-question" transform="translate(820 25) scale(4.1667)" />
+            </g>
+            <g class="fragment experiment-feedback" data-fragment-index="5" role="img"
+              aria-label="Interpretation feeds back into the initial idea and every intermediate modelling step">
+              <path d="M870 21 V-23 H70 V19" stroke-width="6"
+                marker-end="url(#experiment-feedback-arrow)" />
+              <g stroke-width="3" opacity="0.4" marker-end="url(#experiment-feedback-arrow)">
+                <path d="M230 -23 V19" />
+                <path d="M390 -23 V19" />
+                <path d="M550 -23 V16" />
+                <path d="M722 -23 V15" />
+              </g>
+            </g>
+          </svg>
+          <p class="fragment alert center deck-layout-130" data-fragment-index="6">
+            What exactly do we do when we design ABMs?</p>
+          <footer class="deck-layout-100">
+            Icons: <a data-cite="lucideIcons" href="https://lucide.dev/">Lucide contributors</a> ·
+            <a href="https://github.com/lucide-icons/lucide/blob/1.72.0/LICENSE">ISC license</a>
+          </footer>
+        </section>
+        <section class="slide  deck-layout-001" data-brief-slide="15">
+          <h2 class="deck-layout-018">An ABM in a nutshell</h2>
+          <div class="columns deck-layout-020">
+            <div class="column deck-layout-034">
+              <ol class="deck-layout-056">
+                <li class="fragment deck-layout-057" data-fragment-index="0"><strong>Agents</strong></li>
+                <li class="fragment deck-layout-057" data-fragment-index="1"><strong>Environment</strong></li>
+                <li class="fragment deck-layout-057" data-fragment-index="2"><strong>Interactions,
+                    relationships<br>and feedback</strong></li>
+              </ol>
+            </div>
+            <div class="column r-stack deck-layout-043">
+              <figure class="fragment current-visible deck-layout-038" data-fragment-index="0"><img class="deck-layout-131" src="assets/img/ABMinanutshel0.jpeg"
+                  alt="Diagram of agents, their environment and agent-agent and agent-environment interactions"
+                 >
+                <figcaption class="deck-layout-059">Schematic representation of an
+                  agent-based model</figcaption>
+              </figure>
+              <figure class="fragment current-visible deck-layout-038" data-fragment-index="1"><img class="deck-layout-131" src="assets/img/ABMinanutshel1.jpg"
+                  alt="Diagram of agents, their environment and agent-agent and agent-environment interactions"
+                 >
+                <figcaption class="deck-layout-059">Schematic representation of an
+                  agent-based model</figcaption>
+              </figure>
+              <figure class="fragment deck-layout-038" data-fragment-index="2"><img class="deck-layout-131" src="assets/img/ABMinanutshel2.png"
+                  alt="Diagram of agents, their environment and agent-agent and agent-environment interactions"
+                 >
+                <figcaption class="deck-layout-059">Schematic representation of an
+                  agent-based model</figcaption>
+              </figure>
+            </div>
+          </div>
+          <footer class="fragment deck-layout-031" data-fragment-index="0"
+           >
+            Illustration taken from <a data-cite="ABMnutshel" href="https://doi.org/10.2139/ssrn.3959759">[Ramadiah &amp; Galbiati, 2021]</a>
+          </footer>
+          <aside class="notes">Agents, environment and interactions are three complementary ways to describe the same
+            model.
+            The environment provides context and resources, while agents represent the entities with relevant autonomy.
+            Interactions include relationships and feedback, not only isolated actions.
+            Transition: First, who can count as an agent?</aside>
+        </section>
+        <section class="slide agent-cycle deck-layout-001" data-brief-slide="16">
+          <h2 class="deck-layout-018">Who are the agents?</h2>
+          <div class="columns deck-layout-020">
+            <div class="column deck-layout-043">
+              <p class="alert deck-layout-132"><strong>An autonomous entity / a piece of software / a set of algorithms that...</strong></p>
+              <div class="fragment agent-step" data-fragment-index="0" data-step="perceive"><span class="fg">Perceive</span>
+                <span class="agent-step-sub">variables / attributes in a range, filtered or biased, searched for or received - often multiple sensors</span></div>
+              <div class="fragment agent-step" data-fragment-index="1" data-step="decide"><span class="fg">Decide and plan</span>
+                <span class="agent-step-sub">from purely <span class="agent-hl" data-hl="reactive">reactive</span> to complex <span class="agent-hl" data-hl="cognitive">cognitive</span> processes</span></div>
+              <div class="fragment agent-step" data-fragment-index="3" data-step="act"><span class="fg">Act and interact</span>
+                <span class="agent-step-sub">change or distort the state of other agents and the environment</span></div>
+              <div class="fragment agent-step" data-fragment-index="6" data-step="learn"><span class="fg"><em>Optionally learn and adapt</em></span>
+                <span class="agent-step-sub">Utility function, simple internal update or complex memory based evolution</span></div>
+            </div>
+            <div class="column r-stack deck-layout-043">
+              <figure class="fragment fade-out deck-layout-038" data-fragment-index="0"><a href="assets/img/image24.png"><img class="deck-layout-042"
+                    src="assets/img/image24.png" alt="Perception, decision and action cycle"
+                   ></a>
+                <figcaption class="deck-layout-133">Illustration taken from Benoit Gaudou.</figcaption>
+              </figure>
+              <figure class="fragment current-visible agent-fig deck-layout-038" data-fragment-index="0" data-step="perceive"><a href="assets/img/perceptABM.gif"><img class="deck-layout-042"
+                    src="assets/img/perceptABM.gif" alt="Agent perception in an agent-based model"
+                   ></a>
+                <figcaption class="deck-layout-133">Field of view from the <a href="https://gama-platform.org"> Gama </a> model library</figcaption>
+              </figure>
+              <figure class="fragment current-visible agent-fig deck-layout-038" data-fragment-index="1" data-step="decide" data-hl="reactive"><a href="assets/img/ants_react.gif"><img class="deck-layout-042"
+                    src="assets/img/ants_react.gif" alt="Reactive ants foraging"
+                   ></a>
+                <figcaption class="deck-layout-133">Ants foraging from the <a href="https://gama-platform.org"> Gama </a> model library</figcaption>
+              </figure>
+              <figure class="fragment current-visible agent-fig deck-layout-038" data-fragment-index="2" data-step="decide" data-hl="cognitive"><a href="assets/img/BEN_ABM_archi.png"><img class="deck-layout-042"
+                    src="assets/img/BEN_ABM_archi.png" alt="BEN cognitive agent architecture"
+                   ></a>
+                <figcaption class="deck-layout-133">Reactive-to-cognitive: the BEN architecture · <a data-cite="bourgais2020" href="https://doi.org/10.18564/jasss.4437">[Bourgais et al., 2020]</a></figcaption>
+              </figure>
+              <figure class="fragment agent-fig agent-architecture deck-layout-038" data-fragment-index="3" data-step="act"
+               >
+                <div class="agent-architecture-frame">
+                  <a href="assets/img/LLM_PoweredAgent.png"><img class="deck-layout-042" src="assets/img/LLM_PoweredAgent.png"
+                      alt="LLM-powered agent architecture; the zoom focuses on the right column's middle two rows: behaviors and mind-behavior coupling"
+                     ></a>
+                  <span class="fragment agent-fig agent-architecture-zoom" data-fragment-index="4" data-step="act" aria-hidden="true"></span>
+                  <div class="fragment agent-fig agent-architecture-overlay deck-layout-134" data-fragment-index="5" data-step="act"
+                   >
+                    LLMs exhibit impressive capabilities in tasks traditionally considered strong indicators of social cognition [...] However, these abilities are brittle, highly sensitive to phrasing, and grounded in probabilistic mimicry rather than experiential or embodied cognition. Their outputs reflect statistical associations from training corpora, not inferential reasoning rooted in a coherent world model. <a class="deck-layout-135" data-cite="taillandierIntegratingLLMAgentBased2025a"
+                      href="https://doi.org/10.48550/arXiv.2507.19364"
+                     >[Taillandier et al., 2025]</a></div>
+                </div>
+                <figcaption class="deck-layout-133">AgentSociety LLM-driven agents · <a data-cite="piaoAgentSocietyLargeScaleSimulation2025" href="http://arxiv.org/abs/2502.08691">[Piao et al., 2025]</a></figcaption>
+              </figure>
+              <figure class="fragment current-visible agent-fig deck-layout-038" data-fragment-index="6" data-step="learn"><a href="assets/img/TayLearns.png"><img class="deck-layout-042"
+                    src="assets/img/TayLearns.png" alt="Tay chatbot landing page"
+                   ></a>
+                <figcaption class="deck-layout-133">Tay, Microsoft&rsquo;s Twitter chatbot · <a data-cite="microsoft2016tayai" href="https://web.archive.org/web/20160323194709/https://tay.ai/">[tay.ai, 2016]</a>; offline within a day · <a data-cite="lee2016tay" href="https://blogs.microsoft.com/blog/2016/03/25/learning-tays-introduction/">[Lee, 2016]</a></figcaption>
+              </figure>
+              <figure class="fragment agent-fig-final deck-layout-038" data-fragment-index="7"><a href="assets/img/image24.png"><img class="deck-layout-042"
+                    src="assets/img/image24.png" alt="Perception, decision and action cycle"
+                   ></a>
+                <figcaption class="deck-layout-133">Illustration taken from Benoit Gaudou.</figcaption>
+              </figure>
+            </div>
+          </div>
+                    <footer class="deck-layout-031"
+           >
+            <a data-cite="wooldridge1995" href="https://doi.org/10.1017/S0269888900008122">[Wooldridge &amp; Jennings,
+              1995]</a> · 
+            <a data-cite="gilbert2007agent" href="https://doi.org/10.4135/9781506355580">[Gilbert,
+              2007]</a>
+            </footer>
+        </section>
+        <section class="slide  deck-layout-001" data-brief-slide="16">
+          <h2 class="deck-layout-018">Who are the agents?</h2>
+          <div class="r-stack deck-layout-136" data-phases="2">
+            <div class="fragment fade-out deck-layout-033" data-phase="0" data-fragment-index="0"
+             >
+              <div class="columns deck-layout-020">
+                <div class="column deck-layout-034">
+                  <figure class="deck-layout-038"><img class="deck-layout-039" src="assets/img/whoAgent1.png"
+                      alt="Collage of organisms, people and urban entities"
+                     >
+                  </figure>
+                </div>
+                <div class="column deck-layout-034">
+                  <div class="alert deck-layout-035"><strong>Not only human
+                      individuals but...</strong>
+                  </div>
+                    <br>Groups · animals · firms<br>Nations · cities · any other active entities
+                </div>
+              </div>
+            </div>
+            <div class="fragment deck-layout-033" data-phase="1" data-fragment-index="0">
+              <div class="columns deck-layout-020">
+                <div class="column deck-layout-034">
+                  <figure class="deck-layout-038"><img class="deck-layout-039" src="assets/img/whoAgent2.png"
+                      alt="Alternative formal and informal representations of agent decision processes"
+                     >
+                    <figcaption class="deck-layout-059"></figcaption>
+                  </figure>
+                </div>
+                <div class="column deck-layout-034">
+                  <div class="alert deck-layout-035"><strong>Agnostic by
+                      design</strong>
+                  </div>
+                  <p class="deck-layout-037">Equations · rules ·
+                    pseudocode<br>Graphical models · LLM-powered decisions</p>
+                  <div class="fragment" data-phase="1" data-fragment-index="1">
+                    <p class="warning deck-layout-137">
+                    Occam's razor, complexity / complications and the <i>integronster</i> problem 
+                    <a class="deck-layout-138"; data-cite="voinovIntegronstersIntegralIntegrated2013a" href="10.1016/j.envsoft.2012.05.014">[Voinov &amp; Shugart, 2013]</a>
+                  </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+                    <footer class="deck-layout-031"
+           >
+            <a data-cite="wooldridge1995" href="https://doi.org/10.1017/S0269888900008122">[Wooldridge &amp; Jennings,
+              1995]</a></footer>
+          <aside class="notes">An agent's referent can be an individual or a collective entity, such as a firm, an animal
+            group or a city.
+            The internal mechanism is not prescribed: equations, symbolic rules, graphical formalisms or a
+            language-model component can all be candidates.
+            More complexity is not automatically more validity, so the engine should follow the question.
+            Transition: Agents also require an environment, which need not resemble a geographical map.</aside>
+        </section>
+        <section class="slide  deck-layout-001" data-brief-slide="17">
+          <h2 class="deck-layout-018">Where are the agents?</h2>
+          <div class="r-stack deck-layout-139" data-phases="4">
+            <div class="fragment fade-out deck-layout-033" data-phase="0" data-fragment-index="0">
+              <div class="columns deck-layout-020">
+                <div class="column deck-layout-034">
+                  <div class="alert deck-layout-035"><strong>A realistic spatial environment</strong>
+                      <p class="small fg">Geography, built form and resources can be represented explicitly</p>
+                  </div>
+                </div>
+                <div class="column deck-layout-034">
+                  <figure class="deck-layout-038"><img class="deck-layout-088" src="assets/img/image31.png"
+                      alt="Illustrative city and rural landscape on a three-dimensional terrain"
+                     >
+                    <figcaption class="deck-layout-059"></figcaption>
+                  </figure>
+                </div>
+              </div>
+            </div>
+            <div class="fragment current-visible deck-layout-033" data-phase="1" data-fragment-index="0"
+             >
+              <div class="columns deck-layout-020">
+                <div class="column deck-layout-034">
+                  <div class="alert deck-layout-035"><strong>An abstract environment</strong>
+                      <p class="small fg">A grid or stylized space can deliberately omit geographical detail</p>
+                  </div>
+                </div>
+                <div class="column deck-layout-034">
+                  <figure class="deck-layout-038"><img class="deck-layout-088" src="assets/img/image29.png"
+                      alt="Abstract grid environment containing many colored cells"
+                     >
+                    <figcaption class="deck-layout-059"></figcaption>
+                  </figure>
+                </div>
+              </div>
+            </div>
+            <div class="fragment current-visible deck-layout-033" data-phase="2" data-fragment-index="1"
+             >
+              <div class="columns deck-layout-020">
+                <div class="column deck-layout-034">
+                  <div class="alert deck-layout-035"><strong>An a-spatial relational environment</strong>
+                      <p class="small fg">A social network can define who interacts with whom</p>
+                  </div>
+                </div>
+                <div class="column deck-layout-034">
+                  <figure class="deck-layout-038"><img class="deck-layout-088" src="assets/img/image37.png"
+                      alt="Illustration of individuals linked in a social network"
+                     >
+                    <figcaption class="deck-layout-059"></figcaption>
+                  </figure>
+                </div>
+              </div>
+            </div>
+            <div class="fragment deck-layout-033" data-phase="3" data-fragment-index="2">
+              <div class="columns deck-layout-020">
+                <div class="column deck-layout-034">
+                  <div class="alert deck-layout-035"><strong>An environment can itself be
+                      an agent</strong>
+                      <p class="small fg">Dynamic or static · detailed or simplified</p>
+                    </div>
+                  <p class="deck-layout-024">In GAMA, the model, simulation and experiment are agents</p>
+                </div>
+                <div class="column deck-layout-034">
+                  <figure class="deck-layout-038"><a href="assets/img/matrix.jpg"><img class="deck-layout-088" src="assets/img/matrix.jpg"
+                      alt="The Matrix: a simulated world as the environment"
+                     ></a>
+                    <figcaption class="deck-layout-059"></figcaption>
+                  </figure>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="r-stack deck-layout-140">
+            <p class="fragment fade-out bg deck-layout-141" data-fragment-index="0" data-phase="0">Shared resources: fish stocks, infrastructure, water…</p>
+            <p class="fragment current-visible bg deck-layout-141" data-fragment-index="0" data-phase="1">Regular grid, torus and other non regular spaces</p>
+            <p class="fragment current-visible bg deck-layout-141" data-fragment-index="1" data-phase="2">Classic smallworld, scalefree, but also spatially explicit, dynamic or uniform</p>
+            <p class="fragment bg deck-layout-141" data-fragment-index="2" data-phase="3">
+                "The notion of an agent is meant to be a tool for analyzing systems, not an absolute characterization that divides the world into agents and non-agents."
+                <a class="deck-layout-142" data-cite="russell1995artificial" href="https://aima.cs.berkeley.edu">[Russell et al., 1995]</a>
+              </p>
+          </div>
+          <footer class="deck-layout-031"
+           >
+            <a data-cite="gamaModel" href="https://gama-platform.org/wiki/ModelOrganization">[GAMA documentation,
+              model]</a></footer>
+          <aside class="notes">An environment can be a realistic territory, an abstract grid or a set of social
+            relations without explicit geography.
+            It can change through time, provide shared resources or simply constrain possible actions.
+            Representing the environment as an agent is a software and modeling choice, not a claim that everything in
+            the real world has human-like intentions.
+            GAMA makes the model itself an agent, illustrating how flexible this boundary can become.
+            Transition: What matters next is what agents do to one another and to those shared environments.</aside>
+        </section>
+        <section class="slide  deck-layout-001" data-brief-slide="18">
+          <h2 class="deck-layout-018">What do agents do?</h2>
+          <div class="r-stack deck-layout-051" data-phases="3">
+            <div class="fragment fade-out deck-layout-033" data-phase="0" data-fragment-index="0">
+              <div class="columns deck-layout-020">
+                <div class="column deck-layout-034">
+                  <div class="alert deck-layout-035"><strong>Communicate and act</strong>
+                      <p class="small fg"> Give · take · move · extract<br>share · switch · use… </p>
+                    </div>
+                  <p class="deck-layout-037">Actions may affect the inner state of agents and their environment</p>
+                </div>
+                <div class="column deck-layout-043">
+                  <figure class="deck-layout-038">
+                    <svg class="deck-layout-143" role="img" aria-label="Animated diagonal split: Sugarscape at upper left and Game of Life at lower right"
+                      viewBox="0 0 340 340">
+                      <defs>
+                        <clipPath id="actions-sugarscape-clip"><path d="M0 0 H340 L0 340 Z" /></clipPath>
+                        <clipPath id="actions-life-clip"><path d="M340 0 V340 H0 Z" /></clipPath>
+                      </defs>
+                      <image href="assets/img/Sugarscape.gif" width="340" height="340"
+                        preserveAspectRatio="xMidYMid slice" clip-path="url(#actions-sugarscape-clip)" />
+                      <image href="assets/img/GameOfLife.gif" width="340" height="340"
+                        preserveAspectRatio="xMidYMid slice" clip-path="url(#actions-life-clip)" />
+                      <path d="M340 0 L0 340" stroke="#4a6fa5" stroke-width="3" />
+                      <text class="deck-layout-144" x="12" y="28" fill="#1b365d"
+                       >Sugarscape</text>
+                      <text class="deck-layout-144" x="328" y="326" text-anchor="end" fill="#1b365d"
+                       >Game of Life</text>
+                    </svg>
+                  </figure>
+                </div>
+              </div>
+            </div>
+            <div class="fragment current-visible deck-layout-033" data-phase="1" data-fragment-index="0"
+             >
+              <div class="columns deck-layout-020">
+                <div class="column deck-layout-034">
+                  <div class="alert deck-layout-035"><strong>Affect others</strong>
+                    <p class="small fg">Directly by e.g. sharing information <br> Indirectly through e.g. fishing from a shared stock </p>
+                  </div>
+                  <p class="deck-layout-037">Local actions feed collective outcomes through space and time.</p>
+                </div>
+                <div class="column deck-layout-043">
+                  <figure class="deck-layout-038">
+                    <svg class="deck-layout-145" role="img" aria-label="Animated ecoParc model: left simulation panel, with the charts cropped out"
+                      viewBox="0 0 736 794">
+                      <defs><clipPath id="actions-ecoparc-clip"><rect width="736" height="794" /></clipPath></defs>
+                      <image href="assets/img/ecoParc.gif" width="1472" height="794" clip-path="url(#actions-ecoparc-clip)" />
+                    </svg>
+                    <figcaption class="deck-layout-146">Model developed with students<br>at the MISSABMS summer school</figcaption>
+                  </figure>
+                </div>
+              </div>
+            </div>
+            <div class="fragment deck-layout-033" data-phase="2" data-fragment-index="1">
+              <div class="columns deck-layout-020">
+                <div class="column deck-layout-034">
+                  <div class="alert deck-layout-035"><strong>Generate feedback loops</strong>
+                      <p class="small fg">A rumor can prompt withdrawals<br>withdrawals can help cause the feared failure</p>
+                    </div>
+                  <p class="warning deck-layout-079">The inequality spiral is a mechanims, not the explanation</p>
+                </div>
+                <div class="column deck-layout-043">
+                  <figure class="deck-layout-038"><a href="assets/img/ColemanBoat.png"><img class="deck-layout-088" src="assets/img/ColemanBoat.png"
+                      alt="Coleman boat: social situations shape actors and actions, whose aggregation produces a new social situation"
+                     ></a>
+                    <figcaption class="deck-layout-146">Coleman boat illustrating the inequality spiral <br>
+                      <a data-cite="manzo2009spirale" href="https://journals.openedition.org/lectures/904">[Manzo, 2009]</a></figcaption>
+                  </figure>
+                </div>
+              </div>
+            </div>
+          </div>
+          <footer class="deck-layout-031"
+           >
+            <a data-cite="epsteinGrowingArtificialSocieties1996a" href="https://doi.org/10.7551/mitpress/3374.001.0001">[Epstein &amp; Axtell, 1996]</a> · 
+            <a data-cite="gardner1970fantastic" href="https://www.scientificamerican.com/article/mathematical-games-1970-10/">[Gardner, 1970]</a> · 
+            <a data-cite="coleman1986social" href="https://doi.org/10.1086/228423">[Coleman, 1986]</a>
+          </footer>
+          <aside class="notes">Agent actions include communication, but also ordinary changes to locations, resources
+            and other agents: Sugarscape illustrates resource use and movement, while the Game of Life shows how local
+            state changes generate evolving patterns.
+            An action can change someone else's conditions directly, through a message, or indirectly, through a shared
+            stock, as illustrated here by ecoParc, developed with students at the MISSABMS summer school.
+            The bank-run example shows a possible positive feedback loop in which a belief changes behavior and behavior
+            helps create the believed outcome.
+            The Coleman boat, shown here in an illustration credited to Gianluca Manzo, connects social conditions,
+            individual actions and their aggregate consequences.
+            Transition: This leads to two central principles of the agent-based perspective.</aside>
+        </section>
+        <section class="slide  deck-layout-001" data-brief-slide="19">
+          <h2 class="deck-layout-018">Microfoundations and generativity</h2>
+          <div class="columns deck-layout-020">
+            <div class="column deck-layout-034">
+              <p class="fragment deck-layout-147" data-fragment-index="0">
+                <strong>Microfoundations</strong><br>Agents are the smallest autonomous active entities <em>at the
+                  chosen resolution</em>.</p>
+              <p class="fragment deck-layout-147" data-fragment-index="1">
+                <strong>Generativity</strong><br>Collective patterns arise through local actions and interactions—not a
+                prescribed global outcome.</p>
+            </div>
+            <div class="column deck-layout-034">
+              <figure class="deck-layout-038"><img class="deck-layout-148" src="assets/img/image35.png"
+                  alt="Schematic relationship between interacting agents and a higher-level collective pattern"
+                 >
+                <figcaption class="deck-layout-059"></figcaption>
+              </figure>
+            </div>
+          </div>
+          <footer class="deck-layout-031"
+           >
+            <a data-cite="epsteinGrowingArtificialSocieties1996a" href="https://doi.org/10.7551/mitpress/3374.001.0001">[Epstein &amp; Axtell, 1996]</a></footer>
+          <aside class="notes">Micro does not necessarily mean a person: it means the smallest autonomous active entity
+            at the resolution chosen for this model.
+            Generativity concerns producing a collective pattern through the implemented mechanisms rather than
+            inserting the target pattern as an output rule.
+            That does not mean an ABM has no aggregate equations or constraints; it means that the phenomenon we call
+            emergent is not simply prescribed.
+            Transition: We can experience that distinction by becoming the agents ourselves.</aside>
+        </section>
+      <section class="slide  deck-layout-001" data-brief-slide="31">
+        <h2 class="deck-layout-018">What should we connect next?</h2>
+        <div class="columns deck-layout-020">
+          <div class="column deck-layout-034">
+            <figure class="deck-layout-038"><img class="deck-layout-149" src="assets/img/IPCC_CityModel-placeholder.svg"
+                alt="This figure is not available for public sharing. This placeholder will be replaced when the IPCC AR7 Special Report on Climate Change and Cities is published."
+               >
+              <figcaption class="deck-layout-059">Urban systems and their
+                interactions · <a data-cite="ipcc2022cities"
+                  href="https://www.ipcc.ch/report/ar6/wg2/chapter/chapter-6/">[IPCC, 2022, ch. 6]</a></figcaption>
+            </figure>
+          </div>
+          <div class="column deck-layout-034">
+            <p class="fragment deck-layout-037" data-fragment-index="0">
+              <strong>Sustainable city</strong><br>Which boundaries, goals and trade-offs?</p>
+            <p class="fragment deck-layout-037" data-fragment-index="1">
+              <strong>Agent-based modeling</strong><br>Which mechanisms and whose knowledge?</p>
+            <p class="fragment deck-layout-037" data-fragment-index="2">
+              <strong>AI integration</strong><br>Useful for whom, evaluated how—and at what cost?</p>
+          </div>
+        </div>
+        <p class="deck-layout-082">Kevin Chapuis · IRD / UMR EspaceDEV</p>
+        <p class="deck-layout-044"><a
+            href="mailto:kevin.chapuis@ird.fr">kevin.chapuis@ird.fr</a> · <a
+            href="https://github.com/chapuisk">github.com/chapuisk</a></p>
+        <footer class="deck-layout-031"
+         >
+          <a data-cite="ipcc2022cities" href="https://www.ipcc.ch/report/ar6/wg2/chapter/chapter-6/">[IPCC, 2022, ch.
+            6]</a></footer>
+        <aside class="notes">The three cases connect warning and movement, mobility and air pollution, and material
+          flows with territorial organization.
+          They illustrate different uses of models, with different evidence needs, rather than one general solution to
+          urban sustainability.
+          For the rest of the workshop, I would ask where AI adds a useful mechanism or interface, whose interests it
+          serves and how we would evaluate the consequences.
+          Transition: I would like to open the discussion around these questions.</aside>
+      </section>
+        <section class="slide  deck-layout-001" data-brief-slide="9">
+          <h2 class="deck-layout-018">ABM as a modeling lingua franca</h2>
+          <table class="deck-layout-150">
+            <thead>
+              <tr>
+                <th>Dimension</th>
+                <th>Within cities</th>
+                <th>Interacting with cities</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="fragment" data-fragment-index="0">
+                <td class="deck-layout-151">Environment</td>
+                <td class="deck-layout-151">Heat · green space</td>
+                <td class="deck-layout-151">Climate · ecosystems</td>
+              </tr>
+              <tr class="fragment" data-fragment-index="1">
+                <td class="deck-layout-151">Grey infrastructure</td>
+                <td class="deck-layout-151">Buildings · transport</td>
+                <td class="deck-layout-151">Energy · trade</td>
+              </tr>
+              <tr class="fragment" data-fragment-index="2">
+                <td class="deck-layout-151">Socio-economic</td>
+                <td class="deck-layout-151">Households · firms</td>
+                <td class="deck-layout-151">Migration · markets</td>
+              </tr>
+              <tr class="fragment" data-fragment-index="3">
+                <td class="deck-layout-151">Governance</td>
+                <td class="deck-layout-151">Planning · cooperation</td>
+                <td class="deck-layout-151">Policy · finance</td>
+              </tr>
+              <tr class="fragment" data-fragment-index="3">
+                <td class="deck-layout-151">External pressure</td>
+                <td class="deck-layout-151">Local exposure</td>
+                <td class="deck-layout-151">Hazards · resource demand</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="columns deck-layout-020">
+            <div class="column deck-layout-034">
+              <p class="fragment fg deck-layout-082" data-fragment-index="4"
+               >Different boundaries · multiple scales</p>
+              <p class="fragment fg deck-layout-082" data-fragment-index="4"
+               >Actors, structures and feedbacks</p>
+              <p class="fragment fg deck-layout-082" data-fragment-index="4"
+               >Assessment and scenario exploration</p>
+            </div>
+            <div class="column deck-layout-034">
+              <p class="fragment warning deck-layout-024" data-fragment-index="4"
+               >ABM a flexible <i>lingua franca</i></p>
+            </div>
+          </div>
+        </section>
+        <section class="slide  deck-layout-001" data-brief-slide="20">
+          <h2 class="deck-layout-018">Heroes & Cowards—you are the agents</h2>
+          <div class="columns deck-layout-020">
+            <div class="column deck-layout-034">
+              <p class="note">Secretly choose two people: a friend and an enemy </p>
+              <strong>Hero:</strong> stay between your friend and your enemy <br>
+              <strong>Coward:</strong> keep your friend between you and your enemy
+              <p class="warning deck-layout-055">Can you guess what will be the collective pattern?</p>
+            </div>
+            <div class="column deck-layout-034"><svg class="deck-layout-152" role="img"
+                aria-label="Positioning rules for heroes and cowards relative to a friend and an enemy"
+                viewBox="0 0 440 330"
+               >
+                <defs>
+                  <marker id="arrow-17" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7"
+                    orient="auto-start-reverse">
+                    <path d="M0 0 L10 5 L0 10 Z" fill="#4a6fa5" />
+                  </marker>
+                </defs><text x="220" y="30" text-anchor="middle" fill="#1b365d">Hero: protect your friend</text>
+                <rect x="15" y="75" width="110" height="60" rx="9" fill="#f8dedb" stroke="#4a6fa5" /><text x="70.0"
+                  y="112.0" text-anchor="middle" fill="#1b365d">
+                  <tspan x="70.0" dy="0">Enemy</tspan>
+                </text>
+                <rect x="165" y="75" width="110" height="60" rx="9" fill="#e5edf6" stroke="#4a6fa5" /><text x="220.0"
+                  y="112.0" text-anchor="middle" fill="#1b365d">
+                  <tspan x="220.0" dy="0">You</tspan>
+                </text>
+                <rect x="315" y="75" width="110" height="60" rx="9" fill="#dfeedd" stroke="#4a6fa5" /><text x="370.0"
+                  y="112.0" text-anchor="middle" fill="#1b365d">
+                  <tspan x="370.0" dy="0">Friend</tspan>
+                </text><text x="220" y="210" text-anchor="middle" fill="#1b365d">Coward: hide behind your friend</text>
+                <rect x="15" y="250" width="110" height="60" rx="9" fill="#f8dedb" stroke="#4a6fa5" /><text x="70.0"
+                  y="287.0" text-anchor="middle" fill="#1b365d">
+                  <tspan x="70.0" dy="0">Enemy</tspan>
+                </text>
+                <rect x="165" y="250" width="110" height="60" rx="9" fill="#dfeedd" stroke="#4a6fa5" /><text x="220.0"
+                  y="287.0" text-anchor="middle" fill="#1b365d">
+                  <tspan x="220.0" dy="0">Friend</tspan>
+                </text>
+                <rect x="315" y="250" width="110" height="60" rx="9" fill="#e5edf6" stroke="#4a6fa5" /><text x="370.0"
+                  y="287.0" text-anchor="middle" fill="#1b365d">
+                  <tspan x="370.0" dy="0">You</tspan>
+                </text>
+              </svg></div>
+          </div>
+          <footer class="deck-layout-031"
+           >
+            <a data-cite="stonedahl2014heroes"
+              href="https://ccl.northwestern.edu/netlogo/models/HeroesandCowards">[Stonedahl, Wilensky &amp; Rand,
+              2014]</a></footer>
+          <aside class="notes">Each of us chooses a friend and an enemy without announcing those choices.
+            A hero tries to protect the friend by standing between the two, whereas a coward tries to hide behind the
+            friend.
+            We move slowly with room around us, observing what collective pattern follows without anyone directing that
+            pattern.
+            Transition: We can now connect this generative idea to three urban applications.</aside>
+        </section>
+      </section>
+      <section class="slide section-slide deck-layout-001" data-brief-slide="21">
+        <h2 class="deck-layout-018">Sustainable city ABM applications</h2>
+        <p class="deck-layout-153">Evacuation · Air pollution · Circular economy
+        </p>
+        <p class="fg deck-layout-037">Three problems · three modeling
+          purposes</p>
+      </section>
+      <section>
+        <section>
+          <h2 class="deck-layout-154">TsunaWAVE: from tsunami alert system to evacuation</h2>
+          <a class="deck-layout-155" href="assets/img/TsunaProcess.png" target="_blank" rel="noopener" aria-label="Open the full tsunami hazard, alert and response process illustration">
+            <img class="deck-layout-156" src="assets/img/TsunaProcess.png" alt="Tsunami hazard, alert and population response process"></a>
+          <div class="deck-layout-157">
+            <p class="alert center deck-layout-130">Hazard · Alert systems · Population response</p>
+          </div>
+          <footer class="deck-layout-158">
+            <a data-cite="carles2024tsunami" href="https://doi.org/10.1007/978-3-031-77367-9_28">Carles et al. (2024)</a> · <a data-cite="tsunawave" href="https://geodata.univ-montp3.fr/web-app/irima-mayotte/">TsunaWAVE</a>
+          </footer>
+          <aside class="notes">TsunaWAVE links tsunami hazard scenarios to warning systems and population response. The French warning chain runs from institutional alerts to sirens or cell broadcast and then to people deciding what to do. Evacuation also depends on local access to beaches, slopes and shelters. Transition: The model simplifies individual behavior, so it is important to see what is represented inside it.</aside>
+        </section>
+        <section data-auto-animate data-auto-animate-id="tsuna-flow" data-auto-animate-duration="1.2" data-auto-animate-easing="ease-in-out" data-vertical-align-top>
+          <div class="deck-layout-159" data-id="tsuna-content">
+          <h2 class="deck-layout-154" data-id="tsuna-title">TsunaWAVE: Alert, response and awareness</h2>
+          <div class="deck-layout-160" data-id="tsuna-idea">
+            <svg class="deck-layout-161" data-id="tsuna-idea-icon" viewBox="0 0 24 24" role="img" aria-label="Idea: lightbulb"
+             
+              fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <use href="#experiment-lightbulb" />
+            </svg>
+            <p class="deck-layout-162" data-id="tsuna-idea-text">To evaluate the consequences of various alert system, including failure and various population responses</p>
+          </div>
+          <div class="fragment deck-layout-163" data-fragment-index="0" data-id="tsuna-model">
+            <svg class="deck-layout-161" data-id="tsuna-model-icon" viewBox="0 0 24 24" role="img" aria-label="Model: monitor with cog and scroll"
+             
+              fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <use href="#experiment-monitor-cog" />
+              <use href="#experiment-scroll" transform="translate(2.5 4) scale(0.5)" />
+            </svg>
+            <p class="deck-layout-162" data-id="tsuna-model-text">Realistic representation of the alert structure in France, population response in the form of millingtime and micro-meso mobility toward safe area</p>
+          </div>
+          <a class="fragment deck-layout-164" data-fragment-index="0" href="assets/img/phaseTsuna.png" target="_blank" rel="noopener"
+            aria-label="Open the full tsunami alert and response phases illustration"
+           >
+            <img class="deck-layout-165" data-id="tsuna-phase-image" src="assets/img/phaseTsuna.png" alt="Tsunami alert and population response phases"
+             >
+          </a>
+          </div>
+          <footer class="deck-layout-166" data-id="tsuna-entry-citations">
+            <a data-cite="carles2024tsunami" href="https://doi.org/10.1007/978-3-031-77367-9_28">Carles et al. (2024)</a> · <a data-cite="tsunawave" href="https://geodata.univ-montp3.fr/web-app/irima-mayotte/">TsunaWAVE</a> · <a data-cite="tsunamiVR" href="https://github.com/ojemaje/tsunami-evacuation-vr-platform">VR prototype</a>
+          </footer>
+          <aside class="notes">The idea is to evaluate how different alert systems, including their failures, shape evacuation outcomes under various population responses. The model represents the French alert structure, the milling time before people leave, and micro to meso movement toward safe areas. These phases, from alert to reaching a safe area, organise the whole model. Transition: let me place these phases next to the model and turn to what the simulations produce.</aside>
+        </section>
+        <section data-auto-animate data-auto-animate-id="tsuna-flow" data-auto-animate-duration="1.2" data-auto-animate-easing="ease-in-out" data-vertical-align-top>
+          <div class="deck-layout-159" data-id="tsuna-content">
+          <h2 class="deck-layout-154" data-id="tsuna-title">TsunaWAVE: Alert, response and awareness</h2>
+          <div class="deck-layout-160" data-id="tsuna-idea">
+            <svg class="deck-layout-161" data-id="tsuna-idea-icon" viewBox="0 0 24 24" role="img" aria-label="Idea: lightbulb"
+             
+              fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <use href="#experiment-lightbulb" />
+            </svg>
+            <p class="deck-layout-162" data-id="tsuna-idea-text">To evaluate the consequences of various alert system, including failure and various population responses</p>
+          </div>
+          <div class="deck-layout-163" data-id="tsuna-model">
+            <svg class="deck-layout-161" data-id="tsuna-model-icon" viewBox="0 0 24 24" role="img" aria-label="Model: monitor with cog and scroll"
+             
+              fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <use href="#experiment-monitor-cog" />
+              <use href="#experiment-scroll" transform="translate(2.5 4) scale(0.5)" />
+            </svg>
+            <p class="deck-layout-162" data-id="tsuna-model-text">Realistic representation of the alert structure in France, population response in the form of millingtime and micro-meso mobility toward safe area</p>
+          </div>
+          <a class="deck-layout-167" href="assets/img/phaseTsuna.png" target="_blank" rel="noopener"
+            aria-label="Open the full tsunami alert and response phases illustration"
+           >
+            <img class="deck-layout-165" data-id="tsuna-phase-image" src="assets/img/phaseTsuna.png" alt="Tsunami alert and population response phases"
+             >
+          </a>
+          <div class="aa-after-move deck-layout-168" data-id="tsuna-simulation">
+            <svg class="deck-layout-161" data-id="tsuna-simulation-icon" viewBox="0 0 50 24" role="img" aria-label="Simulation: graph and file question"
+             
+              fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <use href="#experiment-graph" />
+              <use href="#experiment-file-question" transform="translate(26 0)" />
+            </svg>
+            <a class="deck-layout-169" href="assets/img/TsunaSIM.png" target="_blank" rel="noopener" aria-label="Open the full TsunaPRIME workflow illustration">
+              <img class="deck-layout-170" src="assets/img/TsunaSIM.png" alt="TsunaPRIME analysis workflow"></a>
+            <a class="deck-layout-169" href="assets/img/TsunaWAVE_vignet.png" target="_blank" rel="noopener" aria-label="Open the full TsunaWAVE web platform overview">
+              <img class="deck-layout-170" src="assets/img/TsunaWAVE_vignet.png" alt="TsunaWAVE web platform overview"></a>
+            <div class="deck-layout-171" data-id="tsuna-video">
+              <video class="deck-layout-172" controls muted preload="metadata" aria-label="Tsunami alert virtual-reality awareness teaser">
+                <source src="assets/video/Teaser_Alerte_Tsunami.mp4" type="video/mp4">
+              </video>
+            </div>
+          </div>
+          </div>
+          <footer class="deck-layout-166" data-id="tsuna-entry-citations">
+            <a data-cite="carles2024tsunami" href="https://doi.org/10.1007/978-3-031-77367-9_28">Carles et al. (2024)</a> · <a data-cite="tsunawave" href="https://geodata.univ-montp3.fr/web-app/irima-mayotte/">TsunaWAVE</a> · <a data-cite="tsunamiVR" href="https://github.com/ojemaje/tsunami-evacuation-vr-platform">VR prototype</a>
+          </footer>
+          <aside class="notes">Simulation outcomes serve awareness as much as analysis. TsunaPRIME structures how simulations are explored to elicit evacuation outcomes. The TsunaWAVE web platform documents issues and consequences for each site, and a virtual-reality prototype targets young people. Transition: let us look at the VR teaser.</aside>
+        </section>
+        <section data-auto-animate data-auto-animate-id="tsuna-flow" data-auto-animate-duration="1.2" data-auto-animate-easing="ease-in-out" data-vertical-align-top>
+          <div class="deck-layout-159" data-id="tsuna-content">
+          <h2 class="deck-layout-154" data-id="tsuna-title">TsunaWAVE: Alert, response and awareness</h2>
+          <div class="deck-layout-160" data-id="tsuna-idea">
+            <svg class="deck-layout-161" data-id="tsuna-idea-icon" viewBox="0 0 24 24" role="img" aria-label="Idea: lightbulb"
+             
+              fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <use href="#experiment-lightbulb" />
+            </svg>
+            <p class="deck-layout-162" data-id="tsuna-idea-text">to evaluate the consequences of various alert system, including failure and various population responses</p>
+          </div>
+          <div class="deck-layout-163" data-id="tsuna-model">
+            <svg class="deck-layout-161" data-id="tsuna-model-icon" viewBox="0 0 24 24" role="img" aria-label="Model: monitor with cog and scroll"
+             
+              fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <use href="#experiment-monitor-cog" />
+              <use href="#experiment-scroll" transform="translate(2.5 4) scale(0.5)" />
+            </svg>
+            <p class="deck-layout-162" data-id="tsuna-model-text">a realistic representation of the alert structure in France, population response in the form of millingtime and micro-meso mobility toward safe area</p>
+          </div>
+          <a class="deck-layout-167" href="assets/img/phaseTsuna.png" target="_blank" rel="noopener"
+            aria-label="Open the full tsunami alert and response phases illustration"
+           >
+            <img class="deck-layout-165" data-id="tsuna-phase-image" src="assets/img/phaseTsuna.png" alt="Tsunami alert and population response phases"
+             >
+          </a>
+          <div class="deck-layout-168" data-id="tsuna-simulation">
+            <svg class="deck-layout-161" data-id="tsuna-simulation-icon" viewBox="0 0 50 24" role="img" aria-label="Simulation: graph and file question"
+             
+              fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <use href="#experiment-graph" />
+              <use href="#experiment-file-question" transform="translate(26 0)" />
+            </svg>
+            <a class="deck-layout-169" href="assets/img/TsunaPRIME.jpg" target="_blank" rel="noopener" aria-label="Open the full TsunaPRIME workflow illustration">
+              <img class="deck-layout-170" src="assets/img/TsunaPRIME.jpg" alt="TsunaPRIME analysis workflow"></a>
+            <a class="deck-layout-169" href="assets/img/TsunaWAVE_vignet.png" target="_blank" rel="noopener" aria-label="Open the full TsunaWAVE web platform overview">
+              <img class="deck-layout-170" src="assets/img/TsunaWAVE_vignet.png" alt="TsunaWAVE web platform overview"></a>
+          </div>
+          <div class="deck-layout-173" data-id="tsuna-video">
+            <video class="deck-layout-174" data-autoplay controls muted preload="auto" aria-label="Tsunami alert virtual-reality awareness teaser">
+              <source src="assets/video/Teaser_Alerte_Tsunami.mp4" type="video/mp4">
+            </video>
+          </div>
+          </div>
+          <footer class="deck-layout-166" data-id="tsuna-entry-citations">
+            <a data-cite="carles2024tsunami" href="https://doi.org/10.1007/978-3-031-77367-9_28">Carles et al. (2024)</a> · <a data-cite="tsunawave" href="https://geodata.univ-montp3.fr/web-app/irima-mayotte/">TsunaWAVE</a> · <a data-cite="tsunamiVR" href="https://github.com/ojemaje/tsunami-evacuation-vr-platform">VR prototype</a>
+          </footer>
+          <aside class="notes">This teaser comes from the virtual-reality prototype designed to raise tsunami awareness among young people. It illustrates communication work built around evacuation scenarios; it is not a validation of the model. Transition: next, I will look inside the model at its agents and environment.</aside>
+        </section>
+        <section>
+          <h2 class="deck-layout-175">It's what's inside that counts</h2>
+          <div class="deck-layout-176">
+            <div class="alert deck-layout-177">Agents</div>
+            <p class="deck-layout-178">Dummies: milling time is probabilist, they do not gather or organize themselves, and interact only when they cannot find a route</p>
+            <img class="deck-layout-179" src="assets/img/MillingTime.png" alt="Milling-time response distribution and assumptions">
+          </div>
+          <div class="fragment deck-layout-180" data-fragment-index="0">
+            <div class="alert deck-layout-177">Environment</div>
+            <p class="deck-layout-178">Roads · ZTEs · slopes · warning (noise modeling) · hazard scenario</p>
+            <div class="deck-layout-181">
+              <img class="deck-layout-182" src="assets/img/scenario-piton200.gif" alt="Tsunami evacuation scenario around Piton 200">
+              <img class="deck-layout-182" src="assets/img/NoiseMod.png" alt="Tsunami hazard-noise model">
+            </div>
+          </div>
+          <div class="fragment deck-layout-183" data-fragment-index="1">
+            <div class="alert deck-layout-177">Interactions</div>
+            <img class="grow-to-center deck-layout-184" src="assets/img/TsunaPRIME.jpg" alt="TsunaPRIME analysis workflow">
+            <div class="fragment shrink-grown deck-layout-185" data-fragment-index="2">
+              <p class="deck-layout-186">Test alert timing reliability and response assumptions</p>
+              <p class="deck-layout-187">Routes, access, slopes and safe places define evacuation timing</p>
+            </div>
+          </div>
+          <footer class="deck-layout-188">
+            <a data-cite="carles2024tsunami" href="https://doi.org/10.1007/978-3-031-77367-9_28">Carles et al. (2024)</a> · <a data-cite="tsunawave" href="https://geodata.univ-montp3.fr/web-app/irima-mayotte/">TsunaWAVE</a> · <a data-cite="tsunamiVR" href="https://github.com/ojemaje/tsunami-evacuation-vr-platform">VR prototype</a>
+          </footer>
+          <aside class="notes">The model represents individuals with a sampled milling time after an alert; people may search for information, confirm the warning and prepare, but agents do not normally gather or communicate. They interact only when unable to find a route, while scenarios combine roads, ZTEs, slopes, warning and hazard with examples from Cannes, Sanary and Mamoudzou. The model compares alert channels and failures under alternative response assumptions; TsunaPRIME and TsunaWAVE document and explore outcomes, while VR is intended for awareness. These are modeled tools and scenarios, not evidence that an intervention has been evaluated. Transition: The main contribution is to expose how warning and context affect modeled evacuation, with clear limits.</aside>
+        </section>
+      </section>
+      <section>
+        <section>
+          <h2 class="deck-layout-018">HoanKiemAir: Urban mobility and air pollution</h2>
+          <a class="deck-layout-155" href="assets/img/HoanKiemAir_table1.jpg" target="_blank" rel="noopener" aria-label="Open the full picture of HaonKiemAir and Duc">
+            <img class="deck-layout-156" src="assets/img/HoanKiemAir_table1.jpg" alt="Tsunami hazard, alert and population response process">
+          </a>
+           <div class="deck-layout-157">
+            <p class="alert center deck-layout-130">Mobility · Pollution · Urban planification</p>
+          </div>
+          <footer class="deck-layout-031"
+           >
+            <a data-cite="pham2020hoankiemair" href="https://doi.org/10.1109/RIVF48685.2020.9140787">[Pham et al.,
+              2020]</a></footer>
+        </section>
+        <section class="slide  deck-layout-001" data-brief-slide="26">
+          <h2 class="deck-layout-018">HoanKiemAir: From idea to shared discussion</h2>
+          <div class="deck-layout-189">
+            <div class="deck-layout-190">
+              <svg class="deck-layout-191" viewBox="0 0 24 24" role="img" aria-label="Seminal idea: lightbulb"
+               
+                fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <use href="#experiment-lightbulb" />
+              </svg>
+              <p class="deck-layout-162">Support the design of an extended Hanoi downtown pedestrianization during weekends by studying unintended traffic consequences in congestion and pollution.</p>
+            </div>
+            <div class="fragment deck-layout-192" data-fragment-index="0">
+              <svg class="deck-layout-191" viewBox="0 0 24 24" role="img" aria-label="Tangible experiment: monitor with cog and scroll"
+               
+                fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <use href="#experiment-monitor-cog" />
+                <use href="#experiment-scroll" transform="translate(2.5 4) scale(0.5)" />
+              </svg>
+              <p class="deck-layout-162">A hybrid simulation experiment where tangible outcomes are central, supporting direct interaction with the simulation.</p>
+              <div class="deck-layout-193">
+                <img class="deck-layout-194" src="assets/img/HKA_pedestrian.png" alt="Pedestrianization scenarios displayed by the HoanKiemAir model"
+                 >
+                <img class="deck-layout-195" src="assets/img/HKA_remote.png" alt="Remote controller for interacting with the HoanKiemAir simulation"
+                 >
+              </div>
+            </div>
+            <div class="fragment deck-layout-196" data-fragment-index="1">
+              <svg class="deck-layout-191" viewBox="0 0 24 24" role="img" aria-label="Global outcome: file with question"
+               
+                fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <use href="#experiment-file-question" />
+              </svg>
+              <p class="deck-layout-162">Bring people around a shared tool to support discussions (was actually support to AirParif Hoan Kiem agreement) and increase engagement.</p>
+              <img class="deck-layout-197" src="assets/img/HoanKiemAir_table2.jpg" alt="Participants discussing the HoanKiemAir tangible simulation"
+               >
+            </div>
+          </div>
+          <footer class="deck-layout-031"
+           >
+            <a data-cite="pham2020hoankiemair" href="https://doi.org/10.1109/RIVF48685.2020.9140787">[Pham et al.,
+              2020]</a></footer>
+          <aside class="notes">HoanKiemAir explores how extending weekend pedestrianization in downtown Hanoi could affect traffic congestion and pollution. Its hybrid simulation experiment makes tangible outcomes central, so participants can interact directly with the model. The intended outcome is a shared object for discussion and engagement, not persuasion or a final recommendation. Transition: The model's agents, environment and interactions show how this experiment works.</aside>
+        </section>
+        <section class="slide  deck-layout-001" data-brief-slide="27">
+          <h2 class="deck-layout-175">It's what's inside that counts</h2>
+          <div class="deck-layout-198">
+            <div class="alert deck-layout-177">Agents</div>
+            <p class="deck-layout-178">Dummies: micro-mobility uses MOBIL; meso-mobility follows an empirical random distribution with A* shortest paths.</p>
+            <img class="deck-layout-199" src="assets/img/HKA_traffic.png" alt="Traffic agents and flows in the HoanKiemAir model"
+             >
+          </div>
+          <div class="fragment deck-layout-200" data-fragment-index="0">
+            <div class="alert deck-layout-177">Environment</div>
+            <p class="deck-layout-178">OSM network · prescribed pedestrian scenarios · simplified OSPM-inspired pollutant emissions and diffusion</p>
+            <img class="deck-layout-201" src="assets/img/HKA_AQI.png" alt="Air-quality output from the HoanKiemAir model"
+             >
+          </div>
+          <div class="fragment deck-layout-202" data-fragment-index="1">
+            <div class="alert deck-layout-177">Interactions</div>
+            <div class="deck-layout-203">
+              <div class="deck-layout-204">
+                <strong>Within the model · agent → environment</strong><br>Vehicles emit pollutants; they diffuse and decay.
+              </div>
+              <div class="deck-layout-205">
+                <strong>Meta-interaction · user ↔ model</strong><br>Users change parameters: vehicle types and pedestrian scenarios.
+              </div>
+            </div>
+          </div>
+          <footer class="deck-layout-031"
+           >
+            <a data-cite="pham2020hoankiemair" href="https://doi.org/10.1109/RIVF48685.2020.9140787">[Pham et al.,
+              2020]</a></footer>
+        </section>
+      </section>
+      <section>
+        <section class="slide  deck-layout-001" data-brief-slide="28">
+          <h2 class="deck-layout-018">DiagTERR: Circular building waste management</h2>
+          <img class="deck-layout-206" src="assets/img/biomassMat.png"
+            alt="Human-made mass and living biomass over time, showing material categories, uncertainty and extrapolated values"
+           >
+          <div class="deck-layout-157">
+          <p class="alert center deck-layout-130">Circularity · Built environment · material &amp; waste</p>
+          </div>
+          <footer class="deck-layout-031"
+           >
+            <a data-cite="elhachamGlobalHumanmadeMass2020" href="https://doi.org/10.1038/s41586-020-3010-5">[Elhacham et al., 2020]</a> ·
+            <a data-cite="LEMELIN2027100556" href="https://doi.org/10.1016/j.cesys.2026.100556">[Lemelin &amp; Chapuis, 2027]</a>
+          </footer>
+        </section>
+        <section class="slide  deck-layout-001" data-brief-slide="29">
+          <h2 class="deck-layout-018">DiagTERR: From territorial data to circular scenarios</h2>
+          <div class="deck-layout-207">
+            <div class="deck-layout-208">
+              <svg class="deck-layout-191" viewBox="0 0 24 24" role="img" aria-label="Seminal idea: lightbulb"
+               
+                fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <use href="#experiment-lightbulb" />
+              </svg>
+              <p class="deck-layout-162">Dynamically represent GIS and actors' waste-treatment capabilities on a given metropolitan territory.</p>
+              <img class="deck-layout-209" src="assets/img/image51.png" alt="Construction-material value chain linking actors and treatment pathways"
+               >
+            </div>
+            <div class="fragment deck-layout-210" data-fragment-index="0">
+              <svg class="deck-layout-211" viewBox="-4 -4 32 32" role="img" aria-label="Explore five configurations: graph with five monitor-cog icons"
+               
+                fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <use href="#experiment-graph" />
+                <use href="#experiment-monitor-cog" transform="translate(-4 -4) scale(0.3)" />
+                <use href="#experiment-monitor-cog" transform="translate(17 -4) scale(0.3)" />
+                <use href="#experiment-monitor-cog" transform="translate(21 10) scale(0.3)" />
+                <use href="#experiment-monitor-cog" transform="translate(15 21) scale(0.3)" />
+                <use href="#experiment-monitor-cog" transform="translate(-4 20) scale(0.3)" />
+              </svg>
+              <p class="deck-layout-162">Explore 5 scenarios of CDW management and sector organization: recycling, re-use and re-employment; on-site or elsewhere; with or without landfill.</p>
+              <img class="deck-layout-212" src="assets/img/DiagTERR.jpg" alt="Comparison of five DiagTERR scenarios: deconstruction, landfill quantities and transport distances"
+               >
+            </div>
+            <div class="fragment deck-layout-213" data-fragment-index="1">
+              <svg class="deck-layout-191" viewBox="0 0 24 24" role="img" aria-label="Interpret outcomes: file with question"
+               
+                fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <use href="#experiment-file-question" />
+              </svg>
+              <p class="deck-layout-162">Given the LCA inventory, circular materials can reduce CO₂ emissions, water use and energy demand by more than 60% when supplying the construction industry.</p>
+              <div class="deck-layout-214">
+                <img class="deck-layout-215" src="assets/img/note0.png" alt="DiagTERR scenario n0 material-routing Sankey diagram"
+                 >
+                <img class="deck-layout-216" src="assets/img/note4.png" alt="DiagTERR scenario n4 material-routing Sankey diagram"
+                 >
+              </div>
+            </div>
+          </div>
+          <footer class="deck-layout-031"
+           >
+            <a data-cite="LEMELIN2027100556" href="https://doi.org/10.1016/j.cesys.2026.100556">[Lemelin &amp; Chapuis, 2027]</a></footer>
+        </section>
+        <section class="slide  deck-layout-001" data-brief-slide="30">
+          <h2 class="deck-layout-175">It's what's inside that counts</h2>
+          <div class="deck-layout-198">
+            <div class="alert deck-layout-177">Agents</div>
+            <p class="deck-layout-217">Actors in the CDW value chain simply translates treatment capabilities (t/h/p), preferences for work sites and workforce management</p>
+          </div>
+          <div class="fragment deck-layout-200" data-fragment-index="0">
+            <div class="alert deck-layout-177">Environment</div>
+            <p class="deck-layout-217">The Lille metropolitan territory: GIS for treatment facilities, firms, demolition and landfill sites.</p>
+          </div>
+          <div class="fragment deck-layout-202" data-fragment-index="1">
+            <div class="alert deck-layout-177">Interactions</div>
+            <p class="deck-layout-217">Completly decentralized sector, no project management. Simulated flows feed the life-cycle and kilometric assessment per waste and sector.</p>
+          </div>
+          <footer class="deck-layout-031"
+           >
+            <a data-cite="LEMELIN2027100556" href="https://doi.org/10.1016/j.cesys.2026.100556">[Lemelin &amp; Chapuis, 2027]</a>
+          </footer>
+          <aside class="notes">This high-level description follows the article abstract and the supplied value-chain
+            illustration, rather than a reconstruction of detailed decision rules from the full model specification.
+            The model represents the regional organization of CDW management using actor capabilities and territorial
+            input databases.
+            Alternative pathways connect the movement and treatment of materials to environmental assessment.
+            Transition: These scenarios open a discussion about territorial organization, data needs and the conditions
+            under which circularity delivers environmental benefits.</aside>
+        </section>
+      </section>
+    </div>
+  </div>
+
+  <script src="assets/vendor/reveal.js/dist/reveal.js"></script>
+  <script src="assets/vendor/reveal.js/plugin/notes/notes.js"></script>
+  <script src="assets/vendor/reveal.js/plugin/highlight/highlight.js"></script>
+  <script src="assets/vendor/reveal.js/plugin/markdown/markdown.js"></script>
+
+  <script src="assets/js/reveal-init.js"></script>
+  
+  <dialog id="image-viewer" aria-label="Enlarged image">
+    <img alt="">
+    <button type="button" aria-label="Close enlarged image">Close</button>
+  </dialog>
+  <script src="assets/js/image-viewer.js"></script>
+  <script src="assets/js/grow-to-center.js"></script>
+</body>
+
+</html>
